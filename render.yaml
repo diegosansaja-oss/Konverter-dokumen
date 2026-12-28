@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: konverter-dokumen-api
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://konverter-dokumen-puce.vercel.app,https://konverter-dokumen.vercel.app
+      - key: VISION_PROVIDER
+        value: none
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
