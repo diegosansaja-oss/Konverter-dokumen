@@ -1,6 +1,6 @@
 # Konverter Dokumen
 
-Aplikasi web konversi dokumen 100% client-side. Semua file diproses lokal di browser pengunjung dan tidak dikirim ke server. Library pdf-lib, pdf.js, SheetJS, dan JSZip dimuat dari CDN, jadi koneksi internet diperlukan saat halaman pertama dibuka.
+Aplikasi web konversi dokumen 100% client-side: gabung/pisah/atur urutan halaman PDF, gambar ⇄ PDF, kompres dan ubah format gambar, spreadsheet XLSX ⇄ CSV ⇄ JSON, Word ⇄ PowerPoint ⇄ PDF, serta kompres PDF dan PPTX. Semua file diproses lokal di browser pengunjung dan tidak dikirim ke server. Library dimuat dari CDN, jadi koneksi internet diperlukan saat halaman pertama dibuka.
 
 ## Isi paket
 - `index.html` — seluruh aplikasi dalam satu file.

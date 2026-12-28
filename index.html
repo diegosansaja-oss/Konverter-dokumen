@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Konverter Dokumen — PDF, Gambar &amp; Spreadsheet</title>
-<meta name="description" content="Gabung dan pisah PDF, ubah gambar ke PDF dan sebaliknya, kompres gambar, serta konversi Excel, CSV, dan JSON. Semua diproses lokal di browser, file tidak pernah diunggah.">
+<title>Konverter Dokumen — PDF, Word, PowerPoint, Gambar &amp; Spreadsheet</title>
+<meta name="description" content="Gabung, pisah, kompres, dan atur ulang halaman PDF; ubah Word dan PowerPoint menjadi PDF atau tukar keduanya; kompres PPTX; ubah gambar ke PDF dan sebaliknya; kompres gambar; serta konversi Excel, CSV, dan JSON. Semua diproses lokal di browser, file tidak pernah diunggah.">
 <link rel="icon" href="data:,">
 <script>
   // Tentukan tema awal sebelum halaman digambar agar tidak berkedip.
@@ -237,31 +237,46 @@
   .compress-item .csub .save{color:var(--teal);font-weight:800}
   .compress-item .csub .grow{color:var(--amber);font-weight:800}
 
-  /* ---------- Panduan deploy ---------- */
-  .deploy{margin-top:44px}
-  .deploy h2{font-size:1.35rem;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
-  .deploy .lead{color:var(--ink-2);margin:0 0 18px;max-width:720px;font-size:.95rem}
-  .deploy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .deploy-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
-  .deploy-card h3{margin:0 0 4px;font-size:1rem;font-weight:800}
-  .deploy-card .tag{font-size:.78rem;font-weight:700;color:var(--teal);margin-bottom:12px}
-  .deploy-card ol{margin:0;padding-left:20px;color:var(--ink-2);font-size:.88rem;display:flex;flex-direction:column;gap:7px}
-  .deploy-card code{
-    font-family:"JetBrains Mono",monospace;font-size:.8em;background:var(--surface-3);
-    padding:1px 6px;border-radius:6px;color:var(--ink);
+  /* ---------- Grid halaman (atur urutan PDF) ---------- */
+  .page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:18px}
+  .page-grid:empty{display:none}
+  .page-card{
+    border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2);padding:10px;
+    display:flex;flex-direction:column;gap:8px;cursor:grab;
   }
-  .deploy-note{
-    margin-top:14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);
-    padding:16px 20px;font-size:.9rem;color:var(--ink-2);
+  .page-card.dragging{opacity:.4}
+  .page-card.dragover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .page-card .thumb-wrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;min-height:120px}
+  .page-card .thumb-wrap img{width:100%;height:auto;display:block;transition:transform .2s ease}
+  .page-card .pos-badge{
+    position:absolute;top:6px;left:6px;min-width:26px;height:26px;padding:0 7px;border-radius:999px;
+    background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.82rem;display:grid;place-items:center;
   }
-  .deploy-note b{color:var(--ink)}
-  .deploy-note code{font-family:"JetBrains Mono",monospace;font-size:.85em;background:var(--surface-3);padding:1px 6px;border-radius:6px;color:var(--ink)}
+  .page-card .orig-label{font-size:.8rem;font-weight:700;color:var(--ink-2);text-align:center}
+  .page-card .card-btns{display:flex;gap:5px;justify-content:center}
+  .page-card .card-btns .icon-btn{width:34px;height:34px}
+
+  /* ---------- Render dokumen Word (di luar layar) ---------- */
+  .docx-render{position:fixed;left:-10000px;top:0;background:#fff;color:#141414;z-index:-1}
+  .docx-render .docx-body{font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.55;word-wrap:break-word}
+  .docx-render h1{font-size:28px;line-height:1.25;margin:.7em 0 .4em}
+  .docx-render h2{font-size:23px;line-height:1.3;margin:.8em 0 .35em}
+  .docx-render h3{font-size:19px;margin:.8em 0 .3em}
+  .docx-render h4,.docx-render h5,.docx-render h6{font-size:16px;margin:.8em 0 .3em}
+  .docx-render p{margin:0 0 .65em}
+  .docx-render ul,.docx-render ol{margin:0 0 .65em;padding-left:1.6em}
+  .docx-render li{margin-bottom:.25em}
+  .docx-render table{border-collapse:collapse;width:100%;margin:0 0 .8em;font-size:14px}
+  .docx-render th,.docx-render td{border:1px solid #9aa0a6;padding:6px 8px;text-align:left;vertical-align:top}
+  .docx-render img{max-width:100%;height:auto}
+  .docx-render a{color:#1a56db;text-decoration:none}
+  .docx-render blockquote{margin:0 0 .65em;padding-left:1em;border-left:3px solid #ccc;color:#444}
 
   footer{margin-top:40px;text-align:center;color:var(--ink-3);font-size:.84rem}
 
   @media (max-width:860px){
     .tools{grid-template-columns:repeat(2,1fr)}
-    .deploy-grid{grid-template-columns:1fr}
+    .page-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
   }
   @media (max-width:560px){
     .wrap{padding:16px 14px 56px}
@@ -298,7 +313,7 @@
 
   <header class="hero">
     <h1>Ubah dokumenmu, <span class="hl">tanpa mengunggah apa pun.</span></h1>
-    <p>Enam alat untuk PDF, gambar, dan spreadsheet yang semuanya bekerja langsung di browser ini. Pilih alatnya, jatuhkan file, lalu unduh hasilnya — cepat, gratis, dan privasimu tetap utuh.</p>
+    <p>Sembilan alat untuk PDF, Word, PowerPoint, gambar, dan spreadsheet yang semuanya bekerja langsung di browser ini. Pilih alatnya, jatuhkan file, lalu unduh hasilnya — cepat, gratis, dan privasimu tetap utuh.</p>
   </header>
 
   <nav class="tools" id="toolNav" aria-label="Pilih alat konversi">
@@ -337,6 +352,24 @@
       <h2>Spreadsheet</h2>
       <p>Tukar format data tabel antara Excel, CSV, dan JSON dengan pratinjau.</p>
       <span class="fmt">XLSX ⇄ CSV ⇄ JSON</span>
+    </button>
+    <button class="tool-card" type="button" data-tool="office" data-tone="teal">
+      <span class="ticon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 17 1.8-5L12.5 16l1.7-4L16 17"/></svg></span>
+      <h2>Word ⇄ PowerPoint ⇄ PDF</h2>
+      <p>Ubah dokumen Word dan presentasi PowerPoint menjadi PDF, atau tukar keduanya.</p>
+      <span class="fmt">DOCX ⇄ PPTX · DOCX/PPTX → PDF</span>
+    </button>
+    <button class="tool-card" type="button" data-tool="doccompress" data-tone="amber">
+      <span class="ticon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M3 3h18v5H3z"/><path d="M12 12v6M9.5 15.5 12 18l2.5-2.5"/></svg></span>
+      <h2>Kompres PDF &amp; PPTX</h2>
+      <p>Perkecil ukuran file PDF dan presentasi PowerPoint agar mudah dikirim.</p>
+      <span class="fmt">PDF · PPTX → lebih kecil</span>
+    </button>
+    <button class="tool-card" type="button" data-tool="reorder" data-tone="rose">
+      <span class="ticon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 9h4M12.5 6.5 15 9l-2.5 2.5M14 15h-4M11.5 12.5 9 15l2.5 2.5"/></svg></span>
+      <h2>Atur Urutan Halaman PDF</h2>
+      <p>Seret thumbnail halaman untuk menyusun ulang, memutar, atau menghapus halaman.</p>
+      <span class="fmt">PDF → PDF tersusun ulang</span>
     </button>
   </nav>
 
@@ -606,48 +639,150 @@
     <div class="result" id="sheet-result"></div>
   </section>
 
-  <!-- ================= PANDUAN DEPLOY ================= -->
-  <section class="deploy" aria-label="Panduan deploy gratis">
-    <h2>Mau memasang aplikasi ini di internet? Gratis, tanpa server.</h2>
-    <p class="lead">Seluruh aplikasi ini hanya satu file <b>index.html</b> — tidak ada backend, database, atau biaya hosting. Simpan file ini, lalu pilih salah satu cara di bawah. Semuanya gratis dan selesai dalam beberapa menit.</p>
-    <div class="deploy-grid">
-      <article class="deploy-card">
-        <h3>GitHub Pages</h3>
-        <div class="tag">Cocok kalau sudah punya akun GitHub</div>
-        <ol>
-          <li>Buat repositori baru di github.com, misalnya <code>konverter-dokumen</code> (publik).</li>
-          <li>Unggah file <code>index.html</code> ke repositori itu (tombol <i>Add file → Upload files</i>), lalu <i>Commit changes</i>.</li>
-          <li>Buka tab <i>Settings → Pages</i>.</li>
-          <li>Di <i>Build and deployment</i>, pilih <i>Deploy from a branch</i>, branch <code>main</code>, folder <code>/ (root)</code>, lalu <i>Save</i>.</li>
-          <li>Tunggu ±1 menit. Situsmu tayang di <code>namakamu.github.io/konverter-dokumen</code>.</li>
-        </ol>
-      </article>
-      <article class="deploy-card">
-        <h3>Vercel</h3>
-        <div class="tag">Paling cepat — seret dan letakkan</div>
-        <ol>
-          <li>Masuk ke vercel.com dan daftar gratis (bisa dengan akun GitHub).</li>
-          <li>Di dashboard, klik <i>Add New → Project</i>.</li>
-          <li>Pilih opsi unggah folder, atau hubungkan repositori GitHub yang berisi <code>index.html</code>.</li>
-          <li>Biarkan semua pengaturan bawaan (tanpa <i>build command</i>), lalu klik <i>Deploy</i>.</li>
-          <li>Dalam hitungan detik kamu dapat alamat <code>proyekmu.vercel.app</code> yang siap dibagikan.</li>
-        </ol>
-      </article>
-      <article class="deploy-card">
-        <h3>Cloudflare Pages</h3>
-        <div class="tag">Bandwidth gratis tanpa batas</div>
-        <ol>
-          <li>Masuk ke dash.cloudflare.com, buka menu <i>Workers &amp; Pages</i>.</li>
-          <li>Klik <i>Create → Pages → Upload assets</i>.</li>
-          <li>Beri nama proyek, lalu seret file <code>index.html</code> ke area unggah.</li>
-          <li>Klik <i>Deploy site</i>.</li>
-          <li>Situsmu langsung tayang di <code>proyekmu.pages.dev</code>.</li>
-        </ol>
-      </article>
+
+  <!-- ================= WORD & POWERPOINT KE PDF ================= -->
+  <section class="panel" id="panel-office" aria-label="Word, PowerPoint, dan PDF">
+    <div class="panel-head">
+      <h2>Word ⇄ PowerPoint ⇄ PDF</h2>
+      <p>Masukkan file Word (.docx) atau PowerPoint (.pptx), lalu pilih format tujuannya: PDF, presentasi PowerPoint dari dokumen Word, atau dokumen Word dari presentasi. Boleh banyak sekaligus — kalau lebih dari satu, hasilnya dibungkus ZIP.</p>
     </div>
-    <div class="deploy-note">
-      <b>Kenapa bisa gratis selamanya?</b> Karena tidak ada server yang bekerja: penggabungan PDF, render halaman, kompresi gambar, dan konversi spreadsheet semuanya dihitung oleh browser pengunjung memakai library open-source (pdf-lib, pdf.js, SheetJS, JSZip) yang dimuat dari CDN. Hosting hanya menyajikan satu file HTML statis — dan itu gratis di ketiga layanan di atas. Bonusnya, file pengunjung tidak pernah meninggalkan perangkat mereka.
+    <div class="dropzone" data-drop="office" tabindex="0" role="button" aria-label="Pilih file Word atau PowerPoint">
+      <div class="dz-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div>
+      <div class="dz-title">Jatuhkan file .docx / .pptx di sini</div>
+      <div class="dz-sub">atau <span class="browse">klik untuk memilih file</span> · bisa banyak sekaligus</div>
+      <input type="file" id="office-input" accept=".docx,.pptx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation" multiple>
     </div>
+    <ul class="file-list" id="office-list"></ul>
+    <div class="options">
+      <div class="field">
+        <label for="office-target">Format tujuan</label>
+        <select id="office-target">
+          <option value="pdf" selected>PDF</option>
+          <option value="pptx">PowerPoint (.pptx) — dari Word</option>
+          <option value="docx">Word (.docx) — dari PowerPoint</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="office-paper">Ukuran kertas (Word ke PDF, mode cadangan)</label>
+        <select id="office-paper">
+          <option value="a4" selected>A4 (210 × 297 mm)</option>
+          <option value="letter">Letter (8,5 × 11 inci)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="office-margin">Margin (untuk Word)</label>
+        <select id="office-margin">
+          <option value="36">Sempit (± 13 mm)</option>
+          <option value="54" selected>Normal (± 19 mm)</option>
+          <option value="72">Lebar (± 25 mm)</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">Word ke PDF dirender mengikuti ukuran halaman, margin, gaya judul, tabel, dan gambar dokumen aslinya. PowerPoint ke PDF mengikuti ukuran slide asli beserta posisi shape, gambar, ukuran dan warna teksnya. Word ke PowerPoint memetakan judul menjadi slide dan isi menjadi poin; PowerPoint ke Word mempertahankan urutan slide, judul, poin, tabel, dan gambar. Grafik, SmartArt, dan animasi mungkin tampil lebih sederhana dari aslinya. Format lama .doc/.ppt belum didukung — simpan dulu sebagai .docx/.pptx dari Word/PowerPoint.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="office-run" type="button" disabled>Konversi Sekarang</button>
+      <button class="btn btn-ghost" id="office-reset" type="button">Reset / Bersihkan</button>
+    </div>
+    <div class="progress-wrap" id="office-progress">
+      <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+    <div class="result" id="office-result"></div>
+  </section>
+
+  <!-- ================= KOMPRES PDF & PPTX ================= -->
+  <section class="panel" id="panel-doccompress" aria-label="Kompres PDF dan PPTX">
+    <div class="panel-head">
+      <h2>Kompres PDF &amp; PPTX</h2>
+      <p>Perkecil ukuran file PDF dan presentasi PowerPoint. Untuk PPTX, gambar di dalam slide dikompres ulang; untuk PDF ada dua cara — pilih sesuai kebutuhan.</p>
+    </div>
+    <div class="dropzone" data-drop="doccompress" tabindex="0" role="button" aria-label="Pilih file PDF atau PPTX untuk dikompres">
+      <div class="dz-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div>
+      <div class="dz-title">Jatuhkan file PDF / PPTX di sini</div>
+      <div class="dz-sub">atau <span class="browse">klik untuk memilih file</span> · bisa banyak sekaligus</div>
+      <input type="file" id="doccompress-input" accept=".pdf,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation" multiple>
+    </div>
+    <ul class="file-list" id="doccompress-list"></ul>
+    <div class="options">
+      <div class="field">
+        <label for="doccompress-mode">Cara kompres PDF</label>
+        <select id="doccompress-mode">
+          <option value="strong" selected>Kuat — halaman digambar ulang (paling kecil)</option>
+          <option value="safe">Aman — optimasi struktur saja (teks tetap utuh)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="doccompress-quality">Kualitas gambar <span class="range-val" id="doccompress-quality-val">75%</span></label>
+        <input type="range" id="doccompress-quality" min="30" max="95" value="75">
+      </div>
+      <div class="field">
+        <label for="doccompress-dpi">Resolusi halaman PDF</label>
+        <select id="doccompress-dpi">
+          <option value="110">110 dpi — untuk layar / kirim cepat</option>
+          <option value="150" selected>150 dpi — seimbang</option>
+          <option value="200">200 dpi — lebih tajam</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="doccompress-maxdim">Ukuran gambar maks. di PPTX</label>
+        <select id="doccompress-maxdim">
+          <option value="1280">1280 px</option>
+          <option value="1600" selected>1600 px</option>
+          <option value="1920">1920 px (Full HD)</option>
+          <option value="0">Ukuran asli (hanya kompres ulang)</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint" id="doccompress-hint">Cara “Kuat” menggambar ulang tiap halaman PDF sebagai gambar, jadi ukurannya turun banyak tetapi teks tidak lagi bisa dipilih/dicari. Cara “Aman” tidak mengubah isi sama sekali, namun penghematannya biasanya kecil. Untuk PPTX, slide dan teks tetap utuh — hanya gambar di dalamnya yang diperkecil.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="doccompress-run" type="button" disabled>Kompres File</button>
+      <button class="btn btn-ghost" id="doccompress-reset" type="button">Reset / Bersihkan</button>
+    </div>
+    <div class="progress-wrap" id="doccompress-progress">
+      <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+    <div class="result" id="doccompress-result"></div>
+  </section>
+
+  <!-- ================= ATUR URUTAN HALAMAN PDF ================= -->
+  <section class="panel" id="panel-reorder" aria-label="Atur urutan halaman PDF">
+    <div class="panel-head">
+      <h2>Atur Urutan Halaman PDF</h2>
+      <p>Masukkan satu file PDF, lalu seret thumbnail halamannya ke posisi baru — atau pakai tombol panah. Halaman juga bisa diputar dan dihapus. Angka biru adalah urutan barunya.</p>
+    </div>
+    <div class="dropzone" data-drop="reorder" tabindex="0" role="button" aria-label="Pilih file PDF untuk diatur urutan halamannya">
+      <div class="dz-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div>
+      <div class="dz-title">Jatuhkan satu file PDF di sini</div>
+      <div class="dz-sub">atau <span class="browse">klik untuk memilih file</span></div>
+      <input type="file" id="reorder-input" accept="application/pdf,.pdf">
+    </div>
+    <ul class="file-list" id="reorder-list"></ul>
+    <div id="reorder-tools" hidden>
+      <div class="page-tools">
+        <div class="chip-actions">
+          <button class="text-btn" id="reorder-reverse" type="button">Balik urutan</button>
+          <button class="text-btn" id="reorder-restore" type="button">Kembalikan urutan awal</button>
+        </div>
+      </div>
+      <p class="hint" id="reorder-summary"></p>
+    </div>
+    <div class="page-grid" id="reorder-grid" aria-label="Thumbnail halaman PDF"></div>
+    <div class="options">
+      <div class="field">
+        <label for="reorder-name">Nama file hasil</label>
+        <input type="text" id="reorder-name" value="tersusun-ulang.pdf" size="26">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="reorder-run" type="button" disabled>Simpan Urutan Baru</button>
+      <button class="btn btn-ghost" id="reorder-reset" type="button">Reset / Bersihkan</button>
+    </div>
+    <div class="progress-wrap" id="reorder-progress">
+      <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+    <div class="result" id="reorder-result"></div>
   </section>
 
   <footer>Konverter Dokumen · diproses 100% di browser kamu · tanpa unggahan, tanpa akun, tanpa batas jumlah file</footer>
@@ -657,6 +792,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.5/dist/docx-preview.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>
 (function () {
   "use strict";
@@ -686,6 +825,18 @@
     name = (name || "").trim() || "hasil";
     if (!new RegExp("\\." + ext + "$", "i").test(name)) name += "." + ext;
     return name;
+  }
+
+  function uniqueName(name, used) {
+    if (!used[name]) { used[name] = true; return name; }
+    var dot = name.lastIndexOf(".");
+    var stem = dot > 0 ? name.slice(0, dot) : name;
+    var ext = dot > 0 ? name.slice(dot) : "";
+    var n = 2;
+    while (used[stem + "-" + n + ext]) n++;
+    var out = stem + "-" + n + ext;
+    used[out] = true;
+    return out;
   }
 
   function downloadBlob(blob, filename) {
@@ -1421,7 +1572,7 @@
         zipBtn.addEventListener("click", async function () {
           if (typeof JSZip === "undefined") { showError("compress", libMissing("JSZip")); return; }
           var zip = new JSZip();
-          compressResults.forEach(function (r) { zip.file(r.name, r.blob); });
+          var usedNames = {}; compressResults.forEach(function (r) { zip.file(uniqueName(r.name, usedNames), r.blob); });
           downloadBlob(await zip.generateAsync({ type: "blob" }), "gambar-terkompres.zip");
         });
       }
@@ -1577,6 +1728,1620 @@
     $("sheet-run").disabled = true;
     clearResult("sheet");
   });
+
+  /* ================= Utilitas Office (DOCX/PPTX) ================= */
+  function isDocx(file) { return /\.docx$/i.test(file.name); }
+  function isPptx(file) { return /\.pptx$/i.test(file.name); }
+
+  function parseXml(text) {
+    return new DOMParser().parseFromString(text, "application/xml");
+  }
+  // Ambil elemen berdasarkan nama lokal, abaikan prefix namespace (a:, p:, r:).
+  function xels(root, local) {
+    return Array.from(root.getElementsByTagName("*")).filter(function (e) { return e.localName === local; });
+  }
+  function xel(root, local) { return root ? (xels(root, local)[0] || null) : null; }
+  function xkid(el, local) {
+    if (!el) return null;
+    for (var i = 0; i < el.children.length; i++) {
+      if (el.children[i].localName === local) return el.children[i];
+    }
+    return null;
+  }
+  function xattr(el, local) {
+    if (!el) return null;
+    var fallback = null;
+    for (var i = 0; i < el.attributes.length; i++) {
+      var attr = el.attributes[i];
+      if (attr.localName !== local) continue;
+      // Utamakan atribut ber-namespace (mis. r:id) daripada atribut polos (id),
+      // karena elemen seperti p:sldId punya keduanya.
+      if (attr.name.indexOf(":") >= 0) return attr.value;
+      fallback = attr.value;
+    }
+    return fallback;
+  }
+  // Selesaikan path relatif di dalam paket ZIP Office (mis. ../media/image1.jpg).
+  function resolveZipPath(baseDir, target) {
+    if (target.charAt(0) === "/") return target.slice(1);
+    var parts = (baseDir ? baseDir.split("/") : []).concat(target.split("/"));
+    var out = [];
+    parts.forEach(function (p) {
+      if (p === "..") out.pop();
+      else if (p && p !== ".") out.push(p);
+    });
+    return out.join("/");
+  }
+  async function readRels(zip, relsPath, baseDir) {
+    var map = {};
+    var entry = zip.file(relsPath);
+    if (!entry) return map;
+    var doc = parseXml(await entry.async("text"));
+    xels(doc, "Relationship").forEach(function (rel) {
+      map[rel.getAttribute("Id")] = resolveZipPath(baseDir, rel.getAttribute("Target") || "");
+    });
+    return map;
+  }
+  function loadImageBlob(blob) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () { resolve({ img: img, url: url }); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("gambar tidak terbaca")); };
+      img.src = url;
+    });
+  }
+  var pptxThemeColors = {};
+  function srgbOf(fillEl) {
+    // fillEl adalah elemen solidFill; kembalikan "#rrggbb" atau null.
+    // Mendukung warna langsung (srgbClr), warna tema (schemeClr), dan warna sistem.
+    if (!fillEl) return null;
+    var clr = xel(fillEl, "srgbClr");
+    if (clr) return "#" + clr.getAttribute("val");
+    var scheme = xel(fillEl, "schemeClr");
+    if (scheme) {
+      var name = scheme.getAttribute("val");
+      var alias = { bg1: "lt1", tx1: "dk1", bg2: "lt2", tx2: "dk2" };
+      return pptxThemeColors[alias[name] || name] || null;
+    }
+    var sys = xel(fillEl, "sysClr");
+    if (sys && sys.getAttribute("lastClr")) return "#" + sys.getAttribute("lastClr");
+    return null;
+  }
+  async function loadPptxTheme(zip) {
+    pptxThemeColors = {};
+    var entry = zip.file("ppt/theme/theme1.xml");
+    if (!entry) return;
+    try {
+      var theme = parseXml(await entry.async("text"));
+      var scheme = xel(theme, "clrScheme");
+      if (!scheme) return;
+      Array.from(scheme.children).forEach(function (child) {
+        var srgb = xkid(child, "srgbClr");
+        var sys = xkid(child, "sysClr");
+        if (srgb) pptxThemeColors[child.localName] = "#" + srgb.getAttribute("val");
+        else if (sys && sys.getAttribute("lastClr")) pptxThemeColors[child.localName] = "#" + sys.getAttribute("lastClr");
+      });
+    } catch (e) { /* tema tidak terbaca: warna langsung tetap dipakai */ }
+  }
+  function luminance(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  }
+
+  /* ---------- DOCX -> PDF (mammoth + html2canvas) ---------- */
+  async function docxToPdfMammoth(file, paper, marginPt, onProgress) {
+    if (typeof mammoth === "undefined") throw new Error(libMissing("mammoth (pembaca Word)"));
+    if (typeof html2canvas === "undefined") throw new Error(libMissing("html2canvas"));
+    if (typeof PDFLib === "undefined") throw new Error(libMissing("pdf-lib"));
+    var result = await mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
+    var SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
+    var pagePtW = SIZES[paper][0], pagePtH = SIZES[paper][1];
+    // Render pada 96 dpi: 1 pt = 96/72 px.
+    var px = 96 / 72;
+    var pageW = Math.round(pagePtW * px), pageH = Math.round(pagePtH * px);
+    var margin = Math.round(marginPt * px);
+    var contentW = pageW - margin * 2, contentH = pageH - margin * 2;
+
+    var measure = document.createElement("div");
+    measure.className = "docx-render";
+    measure.style.width = contentW + "px";
+    measure.innerHTML = '<div class="docx-body">' + result.value + "</div>";
+    document.body.appendChild(measure);
+    try {
+      // Tunggu gambar tertanam selesai dimuat agar tingginya terukur benar.
+      var imgs = Array.from(measure.querySelectorAll("img"));
+      await Promise.all(imgs.map(function (im) {
+        return im.complete ? Promise.resolve() : new Promise(function (res) {
+          im.onload = im.onerror = res;
+        });
+      }));
+      var blocks = Array.from(measure.querySelector(".docx-body").children);
+      if (!blocks.length) throw new Error("Dokumen Word ini kosong atau isinya tidak terbaca.");
+
+      // Kelompokkan blok ke halaman-halaman; blok yang lebih tinggi dari satu
+      // halaman (tabel/gambar besar) ditandai untuk dipotong per halaman.
+      var pages = [];
+      var current = [], currentH = 0;
+      blocks.forEach(function (block) {
+        var style = window.getComputedStyle(block);
+        var h = block.getBoundingClientRect().height +
+          parseFloat(style.marginTop || 0) + parseFloat(style.marginBottom || 0);
+        if (h > contentH) {
+          if (current.length) { pages.push({ blocks: current }); current = []; currentH = 0; }
+          pages.push({ tall: block });
+        } else if (currentH + h > contentH && current.length) {
+          pages.push({ blocks: current });
+          current = [block]; currentH = h;
+        } else {
+          current.push(block); currentH += h;
+        }
+      });
+      if (current.length) pages.push({ blocks: current });
+
+      var doc = await PDFLib.PDFDocument.create();
+      async function addCanvasPage(canvas) {
+        var jpg = await canvasToBlob(canvas, "image/jpeg", 0.92);
+        var embedded = await doc.embedJpg(await jpg.arrayBuffer());
+        var page = doc.addPage([pagePtW, pagePtH]);
+        page.drawImage(embedded, { x: 0, y: 0, width: pagePtW, height: pagePtH });
+      }
+      for (var i = 0; i < pages.length; i++) {
+        if (onProgress) onProgress(i / pages.length, "Merender halaman " + (i + 1) + " dari " + pages.length + "…");
+        await tick();
+        var holder = document.createElement("div");
+        holder.className = "docx-render";
+        if (pages[i].tall) {
+          holder.style.width = contentW + "px";
+          holder.innerHTML = '<div class="docx-body"></div>';
+          holder.querySelector(".docx-body").appendChild(pages[i].tall.cloneNode(true));
+          document.body.appendChild(holder);
+          var tallCanvas = await html2canvas(holder, { scale: 2, backgroundColor: "#ffffff", logging: false });
+          holder.remove();
+          var sliceH = contentH * 2;
+          for (var y = 0; y < tallCanvas.height; y += sliceH) {
+            var slice = document.createElement("canvas");
+            slice.width = pageW * 2; slice.height = pageH * 2;
+            var sctx = slice.getContext("2d");
+            sctx.fillStyle = "#ffffff";
+            sctx.fillRect(0, 0, slice.width, slice.height);
+            sctx.drawImage(tallCanvas, 0, y, tallCanvas.width, Math.min(sliceH, tallCanvas.height - y),
+              margin * 2, margin * 2, tallCanvas.width, Math.min(sliceH, tallCanvas.height - y));
+            await addCanvasPage(slice);
+          }
+        } else {
+          holder.style.width = pageW + "px";
+          holder.style.height = pageH + "px";
+          holder.style.padding = margin + "px";
+          holder.style.overflow = "hidden";
+          holder.innerHTML = '<div class="docx-body"></div>';
+          var body = holder.querySelector(".docx-body");
+          pages[i].blocks.forEach(function (b) { body.appendChild(b.cloneNode(true)); });
+          document.body.appendChild(holder);
+          var canvas = await html2canvas(holder, { scale: 2, backgroundColor: "#ffffff", logging: false });
+          holder.remove();
+          await addCanvasPage(canvas);
+        }
+      }
+      return new Blob([await doc.save()], { type: "application/pdf" });
+    } finally {
+      measure.remove();
+    }
+  }
+
+  /* ---------- PPTX -> PDF (parse XML slide, gambar ke canvas) ---------- */
+  function pptxShapeFrame(shapeEl, emuToPx, slideW, slideH) {
+    var xfrm = xel(shapeEl, "xfrm");
+    var off = xfrm ? xkid(xfrm, "off") : null;
+    var ext = xfrm ? xkid(xfrm, "ext") : null;
+    if (!off || !ext) return { x: 0, y: 0, w: slideW, h: slideH };
+    return {
+      x: parseInt(off.getAttribute("x"), 10) * emuToPx,
+      y: parseInt(off.getAttribute("y"), 10) * emuToPx,
+      w: parseInt(ext.getAttribute("cx"), 10) * emuToPx,
+      h: parseInt(ext.getAttribute("cy"), 10) * emuToPx
+    };
+  }
+
+  function pptxParagraphs(txBody, placeholderType) {
+    var paras = [];
+    xels(txBody, "p").forEach(function (p) {
+      // Hanya paragraf langsung di txBody (bukan yang bersarang di tabel dsb.)
+      if (p.parentNode !== txBody) return;
+      var pPr = xkid(p, "pPr");
+      var align = pPr ? (pPr.getAttribute("algn") || "l") : "l";
+      var lvl = pPr ? parseInt(pPr.getAttribute("lvl") || "0", 10) : 0;
+      var bullet = "";
+      if (pPr && xkid(pPr, "buChar")) bullet = "•  ";
+      else if (pPr && xkid(pPr, "buAutoNum")) bullet = "•  ";
+      else if (lvl > 0 && placeholderType === "body") bullet = "•  ";
+      var lineSpacing = 1.18;
+      var lnSpc = pPr ? xkid(pPr, "lnSpc") : null;
+      var spcPct = lnSpc ? xkid(lnSpc, "spcPct") : null;
+      if (spcPct) lineSpacing = Math.max(0.8, parseInt(spcPct.getAttribute("val"), 10) / 100000) * 1.18;
+      var spaceBefore = 0, spaceAfter = 0;
+      ["spcBef", "spcAft"].forEach(function (tag) {
+        var el = pPr ? xkid(pPr, tag) : null;
+        var pts = el ? xkid(el, "spcPts") : null;
+        if (pts) {
+          if (tag === "spcBef") spaceBefore = parseInt(pts.getAttribute("val"), 10) / 100;
+          else spaceAfter = parseInt(pts.getAttribute("val"), 10) / 100;
+        }
+      });
+      var defaultSize = placeholderType === "title" || placeholderType === "ctrTitle" ? 40
+        : placeholderType === "subTitle" ? 24 : 20;
+      var runs = [];
+      Array.from(p.children).forEach(function (child) {
+        if (child.localName === "br") { runs.push({ br: true }); return; }
+        if (child.localName !== "r" && child.localName !== "fld") return;
+        var t = xkid(child, "t");
+        if (!t) return;
+        var rPr = xkid(child, "rPr");
+        var size = rPr && rPr.getAttribute("sz") ? parseInt(rPr.getAttribute("sz"), 10) / 100 : defaultSize;
+        var fill = rPr ? xkid(rPr, "solidFill") : null;
+        var latin = rPr ? xkid(rPr, "latin") : null;
+        runs.push({
+          text: t.textContent,
+          size: size,
+          bold: !!(rPr && rPr.getAttribute("b") === "1"),
+          italic: !!(rPr && rPr.getAttribute("i") === "1"),
+          color: fill ? srgbOf(fill) : null,
+          font: latin ? latin.getAttribute("typeface") : null
+        });
+      });
+      paras.push({
+        align: align, lvl: lvl, bullet: bullet, runs: runs,
+        lineSpacing: lineSpacing, spaceBefore: spaceBefore, spaceAfter: spaceAfter
+      });
+    });
+    return paras;
+  }
+
+  // Gambar teks sebuah shape ke canvas dengan word-wrap; perkecil font bila meluap.
+  function drawPptxText(ctx, txBody, frame, opts) {
+    var paras = pptxParagraphs(txBody, opts.placeholderType);
+    if (!paras.some(function (p) { return p.runs.length; })) return;
+    var bodyPr = xel(txBody, "bodyPr");
+    var anchor = bodyPr ? (bodyPr.getAttribute("anchor") || "t") : "t";
+    var inset = function (name, def) {
+      var v = bodyPr ? bodyPr.getAttribute(name) : null;
+      return (v ? parseInt(v, 10) : def) * opts.emuToPx;
+    };
+    var inL = inset("lIns", 91440), inR = inset("rIns", 91440);
+    var inT = inset("tIns", 45720), inB = inset("bIns", 45720);
+    var innerW = Math.max(10, frame.w - inL - inR);
+    var innerH = Math.max(10, frame.h - inT - inB);
+
+    function layout(fontScale) {
+      var lines = [];
+      var totalH = 0;
+      paras.forEach(function (para) {
+        totalH += para.spaceBefore * opts.ptToPx * fontScale;
+        var indent = para.lvl * 22 * opts.ptToPx * fontScale;
+        var words = [];
+        if (para.bullet) {
+          var firstRun = para.runs.find(function (r) { return !r.br; }) || {};
+          words.push({ text: para.bullet, size: firstRun.size || 20, bold: firstRun.bold, italic: false, color: firstRun.color, font: firstRun.font, bullet: true });
+        }
+        para.runs.forEach(function (run) {
+          if (run.br) { words.push({ br: true }); return; }
+          run.text.split(/(\s+)/).forEach(function (piece) {
+            if (piece) words.push({ text: piece, size: run.size, bold: run.bold, italic: run.italic, color: run.color, font: run.font });
+          });
+        });
+        var line = [], lineW = 0, lineSize = 0;
+        function flush() {
+          if (!line.length) return;
+          var h = Math.max(lineSize, 10) * opts.ptToPx * fontScale * para.lineSpacing;
+          lines.push({ words: line, width: lineW, height: h, align: para.align, indent: indent, fontScale: fontScale });
+          totalH += h;
+          line = []; lineW = 0; lineSize = 0;
+        }
+        words.forEach(function (word) {
+          if (word.br) { flush(); return; }
+          var sizePx = word.size * opts.ptToPx * fontScale;
+          ctx.font = (word.italic ? "italic " : "") + (word.bold ? "700 " : "400 ") + sizePx + "px " +
+            (word.font ? '"' + word.font + '",' : "") + 'Calibri,"Segoe UI",Arial,sans-serif';
+          word.width = ctx.measureText(word.text).width;
+          word.sizePx = sizePx;
+          var isSpace = /^\s+$/.test(word.text);
+          if (!isSpace && line.length && lineW + word.width > innerW - indent) flush();
+          if (isSpace && !line.length) return;
+          line.push(word);
+          lineW += word.width;
+          lineSize = Math.max(lineSize, word.size);
+        });
+        flush();
+        totalH += para.spaceAfter * opts.ptToPx * fontScale;
+      });
+      return { lines: lines, totalH: totalH };
+    }
+
+    var scale = 1;
+    var laid = layout(scale);
+    while (laid.totalH > innerH && scale > 0.4) {
+      scale *= Math.max(0.4, innerH / laid.totalH) * 0.98;
+      laid = layout(scale);
+    }
+    var y = frame.y + inT;
+    if (anchor === "ctr") y += Math.max(0, (innerH - laid.totalH) / 2);
+    else if (anchor === "b") y += Math.max(0, innerH - laid.totalH);
+    ctx.textBaseline = "top";
+    laid.lines.forEach(function (line) {
+      var x = frame.x + inL + line.indent;
+      if (line.align === "ctr") x = frame.x + inL + Math.max(0, (innerW - line.width) / 2);
+      else if (line.align === "r") x = frame.x + inL + Math.max(0, innerW - line.width);
+      line.words.forEach(function (word) {
+        ctx.font = (word.italic ? "italic " : "") + (word.bold ? "700 " : "400 ") + word.sizePx + "px " +
+          (word.font ? '"' + word.font + '",' : "") + 'Calibri,"Segoe UI",Arial,sans-serif';
+        ctx.fillStyle = word.color || opts.defaultColor;
+        ctx.fillText(word.text, x, y + (line.height - word.sizePx * 1.18) / 2);
+        x += word.width;
+      });
+      y += line.height;
+    });
+  }
+
+  async function pptxToPdfBlob(file, onProgress) {
+    if (typeof JSZip === "undefined") throw new Error(libMissing("JSZip"));
+    if (typeof PDFLib === "undefined") throw new Error(libMissing("pdf-lib"));
+    var zip = await JSZip.loadAsync(await file.arrayBuffer());
+    await loadPptxTheme(zip);
+    var presEntry = zip.file("ppt/presentation.xml");
+    if (!presEntry) throw new Error("File ini bukan presentasi .pptx yang valid.");
+    var pres = parseXml(await presEntry.async("text"));
+    var presRels = await readRels(zip, "ppt/_rels/presentation.xml.rels", "ppt");
+    var sldSz = xel(pres, "sldSz");
+    var slidePtW = sldSz ? parseInt(sldSz.getAttribute("cx"), 10) / 12700 : 960;
+    var slidePtH = sldSz ? parseInt(sldSz.getAttribute("cy"), 10) / 12700 : 540;
+    var slidePaths = xels(pres, "sldId").map(function (id) { return presRels[xattr(id, "id")]; })
+      .filter(Boolean);
+    if (!slidePaths.length) throw new Error("Tidak ada slide yang ditemukan di presentasi ini.");
+
+    var canvasW = 1600;
+    var canvasH = Math.round(canvasW * slidePtH / slidePtW);
+    var ptToPx = canvasW / slidePtW;
+    var emuToPx = ptToPx / 12700;
+    var doc = await PDFLib.PDFDocument.create();
+
+    for (var s = 0; s < slidePaths.length; s++) {
+      if (onProgress) onProgress(s / slidePaths.length, "Merender slide " + (s + 1) + " dari " + slidePaths.length + "…");
+      await tick();
+      var slidePath = slidePaths[s];
+      var slideDir = slidePath.split("/").slice(0, -1).join("/");
+      var slideName = slidePath.split("/").pop();
+      var slide = parseXml(await zip.file(slidePath).async("text"));
+      var slideRels = await readRels(zip, slideDir + "/_rels/" + slideName + ".rels", slideDir);
+
+      var canvas = document.createElement("canvas");
+      canvas.width = canvasW; canvas.height = canvasH;
+      var ctx = canvas.getContext("2d");
+      var bg = xel(slide, "bg");
+      var bgColor = bg ? srgbOf(xel(bg, "solidFill")) : null;
+      if (!bgColor) {
+        // Latar sering diwarisi dari layout/master slide.
+        var layoutPath = Object.values(slideRels).find(function (p) { return /slideLayouts\//.test(p); });
+        if (layoutPath && zip.file(layoutPath)) {
+          var layoutDoc = parseXml(await zip.file(layoutPath).async("text"));
+          var layoutBg = xel(layoutDoc, "bg");
+          bgColor = layoutBg ? srgbOf(xel(layoutBg, "solidFill")) : null;
+          if (!bgColor) {
+            var layoutDir = layoutPath.split("/").slice(0, -1).join("/");
+            var layoutRels = await readRels(zip, layoutDir + "/_rels/" + layoutPath.split("/").pop() + ".rels", layoutDir);
+            var masterPath = Object.values(layoutRels).find(function (p) { return /slideMasters\//.test(p); });
+            if (masterPath && zip.file(masterPath)) {
+              var masterDoc = parseXml(await zip.file(masterPath).async("text"));
+              var masterBg = xel(masterDoc, "bg");
+              bgColor = masterBg ? srgbOf(xel(masterBg, "solidFill")) : null;
+            }
+          }
+        }
+      }
+      ctx.fillStyle = bgColor || "#ffffff";
+      ctx.fillRect(0, 0, canvasW, canvasH);
+      var defaultColor = bgColor && luminance(bgColor) < 0.45 ? "#ffffff" : "#262626";
+
+      // Kumpulkan shape dalam urutan dokumen (grup ditelusuri masuk).
+      var shapes = [];
+      (function walk(node) {
+        Array.from(node.children).forEach(function (child) {
+          if (child.localName === "grpSp") walk(child);
+          else if (["sp", "pic", "graphicFrame", "cxnSp"].indexOf(child.localName) >= 0) shapes.push(child);
+        });
+      })(xel(slide, "spTree") || slide);
+
+      for (var i = 0; i < shapes.length; i++) {
+        var shape = shapes[i];
+        var frame = pptxShapeFrame(shape, emuToPx, canvasW, canvasH);
+        try {
+          if (shape.localName === "pic") {
+            var blip = xel(shape, "blip");
+            var mediaPath = blip ? slideRels[xattr(blip, "embed")] : null;
+            var media = mediaPath ? zip.file(mediaPath) : null;
+            if (media) {
+              var loaded = await loadImageBlob(await media.async("blob"));
+              ctx.drawImage(loaded.img, frame.x, frame.y, frame.w, frame.h);
+              URL.revokeObjectURL(loaded.url);
+            }
+          } else if (shape.localName === "graphicFrame") {
+            var tbl = xel(shape, "tbl");
+            if (tbl) {
+              var rows = xels(tbl, "tr").filter(function (tr) { return tr.parentNode === tbl; });
+              var rowH = frame.h / Math.max(1, rows.length);
+              rows.forEach(function (tr, rIdx) {
+                var cells = Array.from(tr.children).filter(function (c) { return c.localName === "tc"; });
+                var colW = frame.w / Math.max(1, cells.length);
+                cells.forEach(function (tc, cIdx) {
+                  var tcPr = xkid(tc, "tcPr");
+                  var cellFill = tcPr ? srgbOf(xkid(tcPr, "solidFill")) : null;
+                  if (cellFill) {
+                    ctx.fillStyle = cellFill;
+                    ctx.fillRect(frame.x + cIdx * colW, frame.y + rIdx * rowH, colW, rowH);
+                  }
+                  ctx.strokeStyle = "#b9bec7";
+                  ctx.lineWidth = 1;
+                  ctx.strokeRect(frame.x + cIdx * colW, frame.y + rIdx * rowH, colW, rowH);
+                  var txBody = xkid(tc, "txBody");
+                  if (txBody) {
+                    drawPptxText(ctx, txBody,
+                      { x: frame.x + cIdx * colW, y: frame.y + rIdx * rowH, w: colW, h: rowH },
+                      { emuToPx: emuToPx, ptToPx: ptToPx, defaultColor: defaultColor, placeholderType: "body" });
+                  }
+                });
+              });
+            }
+          } else {
+            var spPr = xkid(shape, "spPr");
+            var fillEl = spPr ? xkid(spPr, "solidFill") : null;
+            var fillColor = fillEl ? srgbOf(fillEl) : null;
+            if (!fillColor) {
+              // Warna isian bisa berasal dari referensi gaya tema (p:style/fillRef).
+              var styleEl = xkid(shape, "style");
+              var fillRef = styleEl ? xkid(styleEl, "fillRef") : null;
+              if (fillRef && fillRef.getAttribute("idx") !== "0") fillColor = srgbOf(fillRef);
+            }
+            var ln = spPr ? xkid(spPr, "ln") : null;
+            var lnColor = ln ? srgbOf(xkid(ln, "solidFill")) : null;
+            var geom = spPr ? xkid(spPr, "prstGeom") : null;
+            var prst = geom ? geom.getAttribute("prst") : "rect";
+            if (fillColor || lnColor) {
+              ctx.beginPath();
+              if (prst === "ellipse" || prst === "circle") {
+                ctx.ellipse(frame.x + frame.w / 2, frame.y + frame.h / 2, frame.w / 2, frame.h / 2, 0, 0, Math.PI * 2);
+              } else if (prst === "roundRect" && ctx.roundRect) {
+                ctx.roundRect(frame.x, frame.y, frame.w, frame.h, Math.min(frame.w, frame.h) * 0.12);
+              } else if (prst === "line" || shape.localName === "cxnSp") {
+                ctx.moveTo(frame.x, frame.y);
+                ctx.lineTo(frame.x + frame.w, frame.y + frame.h);
+              } else {
+                ctx.rect(frame.x, frame.y, frame.w, frame.h);
+              }
+              if (fillColor && prst !== "line") { ctx.fillStyle = fillColor; ctx.fill(); }
+              if (lnColor) {
+                ctx.strokeStyle = lnColor;
+                ctx.lineWidth = Math.max(1, (ln.getAttribute("w") ? parseInt(ln.getAttribute("w"), 10) : 9525) * emuToPx);
+                ctx.stroke();
+              }
+            }
+            var ph = xel(shape, "ph");
+            var tx = xkid(shape, "txBody");
+            if (tx) {
+              drawPptxText(ctx, tx, frame, {
+                emuToPx: emuToPx, ptToPx: ptToPx,
+                defaultColor: fillColor && luminance(fillColor) < 0.45 ? "#ffffff" : defaultColor,
+                placeholderType: ph ? (ph.getAttribute("type") || "body") : null
+              });
+            }
+          }
+        } catch (shapeErr) {
+          // Satu shape yang gagal tidak boleh menggagalkan seluruh slide.
+        }
+      }
+      var jpg = await canvasToBlob(canvas, "image/jpeg", 0.92);
+      var embedded = await doc.embedJpg(await jpg.arrayBuffer());
+      var page = doc.addPage([slidePtW, slidePtH]);
+      page.drawImage(embedded, { x: 0, y: 0, width: slidePtW, height: slidePtH });
+      canvas.width = 0; canvas.height = 0;
+    }
+    return new Blob([await doc.save()], { type: "application/pdf" });
+  }
+
+
+  /* ---------- DOCX -> PDF fidelitas tinggi (docx-preview) + fallback ---------- */
+  async function docxToPdfBlob(file, paper, marginPt, onProgress) {
+    // Jalur utama: docx-preview merender dokumen mengikuti ukuran halaman,
+    // margin, gaya, tabel, dan gambar aslinya; tiap halaman lalu difoto
+    // menjadi halaman PDF. Bila gagal/kosong, jatuh ke ekstraksi mammoth.
+    if (typeof docx !== "undefined" && docx.renderAsync && typeof html2canvas !== "undefined") {
+      try {
+        if (onProgress) onProgress(0.05, "Merender dokumen sesuai tata letak aslinya…");
+        var holder = document.createElement("div");
+        holder.style.cssText = "position:fixed;left:-10000px;top:0;background:#fff;z-index:-1";
+        document.body.appendChild(holder);
+        try {
+          await docx.renderAsync(await file.arrayBuffer(), holder, null, {
+            className: "docx",
+            inWrapper: false,
+            breakPages: true,
+            ignoreWidth: false,
+            ignoreHeight: false,
+            renderHeaders: true,
+            renderFooters: true,
+            renderFootnotes: true,
+            useBase64URL: true
+          });
+          var sections = Array.from(holder.querySelectorAll("section.docx"));
+          if (!sections.length) sections = Array.from(holder.children);
+          var textLen = holder.textContent.trim().length;
+          if (!sections.length || textLen === 0) throw new Error("render kosong");
+          var doc = await PDFLib.PDFDocument.create();
+          var styleEls = Array.from(holder.querySelectorAll("style"));
+          async function addPageCanvas(canvas, pageWpt, pageHpt) {
+            var jpg = await canvasToBlob(canvas, "image/jpeg", 0.92);
+            var embedded = await doc.embedJpg(await jpg.arrayBuffer());
+            var page = doc.addPage([pageWpt, pageHpt]);
+            page.drawImage(embedded, { x: 0, y: 0, width: pageWpt, height: pageHpt });
+          }
+          // docx-preview memberi satu section per bagian dokumen dengan
+          // min-height = tinggi halaman; isi yang lebih panjang dari satu
+          // halaman dikelompokkan ulang per blok agar tidak terpotong di
+          // tengah baris.
+          var pageJobs = [];
+          sections.forEach(function (section) {
+            var widthPt = parseFloat(section.style.width) || section.offsetWidth * 72 / 96;
+            var heightPt = parseFloat(section.style.minHeight) || section.offsetHeight * 72 / 96;
+            var cs = window.getComputedStyle(section);
+            var padTop = parseFloat(cs.paddingTop) || 0;
+            var padBottom = parseFloat(cs.paddingBottom) || 0;
+            var contentH = heightPt * 96 / 72 - padTop - padBottom;
+            var article = section.querySelector(":scope > article") || section;
+            var blocks = Array.from(article.children).filter(function (el) {
+              return el.tagName !== "STYLE";
+            });
+            var extras = Array.from(section.children).filter(function (el) {
+              return el !== article && el.tagName !== "STYLE";
+            });
+            var current = [], currentH = 0;
+            function flush() {
+              if (current.length) pageJobs.push({ section: section, article: article, extras: extras, blocks: current, widthPt: widthPt, heightPt: heightPt });
+              current = []; currentH = 0;
+            }
+            blocks.forEach(function (block) {
+              var bs = window.getComputedStyle(block);
+              var h = block.getBoundingClientRect().height +
+                (parseFloat(bs.marginTop) || 0) + (parseFloat(bs.marginBottom) || 0);
+              if (h > contentH) {
+                flush();
+                pageJobs.push({ section: section, article: article, extras: extras, tall: block, widthPt: widthPt, heightPt: heightPt, padTop: padTop, padBottom: padBottom });
+              } else if (currentH + h > contentH && current.length) {
+                flush();
+                current = [block]; currentH = h;
+              } else {
+                current.push(block); currentH += h;
+              }
+            });
+            flush();
+            if (!blocks.length) {
+              pageJobs.push({ section: section, article: article, extras: extras, blocks: [], widthPt: widthPt, heightPt: heightPt });
+            }
+          });
+          for (var i = 0; i < pageJobs.length; i++) {
+            var job = pageJobs[i];
+            if (onProgress) onProgress(0.1 + 0.85 * (i / pageJobs.length),
+              "Merender halaman " + (i + 1) + " dari " + pageJobs.length + "…");
+            await tick();
+            var pageHolder = document.createElement("div");
+            pageHolder.style.cssText = "position:fixed;left:-10000px;top:0;background:#fff;z-index:-1";
+            styleEls.forEach(function (st) { pageHolder.appendChild(st.cloneNode(true)); });
+            var sectionClone = job.section.cloneNode(false);
+            sectionClone.style.height = job.heightPt + "pt";
+            sectionClone.style.minHeight = job.heightPt + "pt";
+            sectionClone.style.overflow = "hidden";
+            sectionClone.style.boxSizing = "border-box";
+            job.extras.forEach(function (el) { sectionClone.appendChild(el.cloneNode(true)); });
+            var articleClone = job.article === job.section
+              ? sectionClone : job.article.cloneNode(false);
+            if (job.tall) articleClone.appendChild(job.tall.cloneNode(true));
+            else job.blocks.forEach(function (b) { articleClone.appendChild(b.cloneNode(true)); });
+            if (articleClone !== sectionClone) sectionClone.appendChild(articleClone);
+            pageHolder.appendChild(sectionClone);
+            document.body.appendChild(pageHolder);
+            try {
+              if (job.tall) {
+                sectionClone.style.height = "auto";
+                sectionClone.style.minHeight = "0";
+                sectionClone.style.overflow = "visible";
+                var tallCanvas = await html2canvas(sectionClone, {
+                  scale: 2, backgroundColor: "#ffffff", logging: false, useCORS: true
+                });
+                var pageHpx = Math.round(job.heightPt * 96 / 72) * 2;
+                var contentSlice = pageHpx - Math.round((job.padTop + job.padBottom) * 2);
+                for (var y = Math.round(job.padTop * 2); y < tallCanvas.height - Math.round(job.padBottom * 2); y += contentSlice) {
+                  var slice = document.createElement("canvas");
+                  slice.width = tallCanvas.width;
+                  slice.height = pageHpx;
+                  var sctx = slice.getContext("2d");
+                  sctx.fillStyle = "#ffffff";
+                  sctx.fillRect(0, 0, slice.width, slice.height);
+                  var take = Math.min(contentSlice, tallCanvas.height - Math.round(job.padBottom * 2) - y);
+                  sctx.drawImage(tallCanvas, 0, y, tallCanvas.width, take,
+                    0, Math.round(job.padTop * 2), tallCanvas.width, take);
+                  await addPageCanvas(slice, job.widthPt, job.heightPt);
+                }
+              } else {
+                var canvas = await html2canvas(sectionClone, {
+                  scale: 2, backgroundColor: "#ffffff", logging: false, useCORS: true
+                });
+                await addPageCanvas(canvas, job.widthPt, job.heightPt);
+              }
+            } finally {
+              pageHolder.remove();
+            }
+          }
+          return new Blob([await doc.save()], { type: "application/pdf" });
+        } finally {
+          holder.remove();
+        }
+      } catch (renderErr) {
+        if (onProgress) onProgress(0.1, "Render tata letak gagal, memakai mode cadangan…");
+      }
+    }
+    return docxToPdfMammoth(file, paper, marginPt, onProgress);
+  }
+
+  /* ---------- Ekstrak isi PPTX (untuk PPTX -> DOCX) ---------- */
+  async function pptxExtractSlides(file) {
+    if (typeof JSZip === "undefined") throw new Error(libMissing("JSZip"));
+    var zip = await JSZip.loadAsync(await file.arrayBuffer());
+    await loadPptxTheme(zip);
+    var presEntry = zip.file("ppt/presentation.xml");
+    if (!presEntry) throw new Error("File ini bukan presentasi .pptx yang valid.");
+    var pres = parseXml(await presEntry.async("text"));
+    var presRels = await readRels(zip, "ppt/_rels/presentation.xml.rels", "ppt");
+    var slidePaths = xels(pres, "sldId").map(function (id) { return presRels[xattr(id, "id")]; }).filter(Boolean);
+    if (!slidePaths.length) throw new Error("Tidak ada slide yang ditemukan di presentasi ini.");
+    var slides = [];
+    for (var s = 0; s < slidePaths.length; s++) {
+      var slidePath = slidePaths[s];
+      var slideDir = slidePath.split("/").slice(0, -1).join("/");
+      var slide = parseXml(await zip.file(slidePath).async("text"));
+      var slideRels = await readRels(zip, slideDir + "/_rels/" + slidePath.split("/").pop() + ".rels", slideDir);
+      var out = { title: "", items: [] }; // items: {type:'para'|'image'|'table', ...}
+      var shapes = [];
+      (function walk(node) {
+        Array.from(node.children).forEach(function (child) {
+          if (child.localName === "grpSp") walk(child);
+          else if (["sp", "pic", "graphicFrame", "cxnSp"].indexOf(child.localName) >= 0) shapes.push(child);
+        });
+      })(xel(slide, "spTree") || slide);
+      for (var i = 0; i < shapes.length; i++) {
+        var shape = shapes[i];
+        if (shape.localName === "pic") {
+          var blip = xel(shape, "blip");
+          var mediaPath = blip ? slideRels[xattr(blip, "embed")] : null;
+          var media = mediaPath ? zip.file(mediaPath) : null;
+          if (media && /\.(png|jpe?g|gif)$/i.test(mediaPath)) {
+            out.items.push({ type: "image", path: mediaPath, blob: await media.async("blob") });
+          }
+        } else if (shape.localName === "graphicFrame") {
+          var tbl = xel(shape, "tbl");
+          if (tbl) {
+            var rows = xels(tbl, "tr").filter(function (tr) { return tr.parentNode === tbl; }).map(function (tr) {
+              return Array.from(tr.children).filter(function (c) { return c.localName === "tc"; }).map(function (tc) {
+                return xels(tc, "t").map(function (t) { return t.textContent; }).join(" ");
+              });
+            });
+            if (rows.length) out.items.push({ type: "table", rows: rows });
+          }
+        } else {
+          var ph = xel(shape, "ph");
+          var phType = ph ? (ph.getAttribute("type") || "body") : null;
+          var tx = xkid(shape, "txBody");
+          if (!tx) continue;
+          var paras = pptxParagraphs(tx, phType);
+          paras.forEach(function (para) {
+            var text = para.runs.filter(function (r) { return !r.br; })
+              .map(function (r) { return r.text; }).join("").trim();
+            if (!text) return;
+            if ((phType === "title" || phType === "ctrTitle") && !out.title) {
+              out.title = text;
+            } else {
+              out.items.push({
+                type: "para", level: para.lvl, bullet: !!para.bullet || phType === "body",
+                runs: para.runs.filter(function (r) { return !r.br; })
+              });
+            }
+          });
+        }
+      }
+      if (!out.title) {
+        // Judul sering berupa kotak teks berfont besar, bukan placeholder.
+        var titleIdx = out.items.findIndex(function (item) {
+          return item.type === "para" && item.runs.some(function (r) { return r.size >= 28; });
+        });
+        if (titleIdx >= 0) {
+          out.title = out.items[titleIdx].runs.map(function (r) { return r.text; }).join("").trim();
+          out.items.splice(titleIdx, 1);
+        }
+      }
+      slides.push(out);
+    }
+    return slides;
+  }
+
+  /* ---------- PPTX -> DOCX (paket OOXML dibangun langsung) ---------- */
+  function xmlEscape(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function docxRunXml(run) {
+    var rPr = "";
+    if (run.bold) rPr += "<w:b/>";
+    if (run.italic) rPr += "<w:i/>";
+    if (run.underline) rPr += '<w:u w:val="single"/>';
+    if (run.color) rPr += '<w:color w:val="' + run.color.replace("#", "") + '"/>';
+    if (run.size) {
+      var half = Math.max(16, Math.min(72, Math.round(run.size * 2)));
+      rPr += '<w:sz w:val="' + half + '"/><w:szCs w:val="' + half + '"/>';
+    }
+    return "<w:r>" + (rPr ? "<w:rPr>" + rPr + "</w:rPr>" : "") +
+      '<w:t xml:space="preserve">' + xmlEscape(run.text) + "</w:t></w:r>";
+  }
+  function docxParaXml(runs, opts) {
+    opts = opts || {};
+    var pPr = "";
+    if (opts.style) pPr += '<w:pStyle w:val="' + opts.style + '"/>';
+    if (opts.indent != null) {
+      pPr += '<w:ind w:left="' + opts.indent + '" w:hanging="360"/>';
+    }
+    pPr += '<w:spacing w:after="120" w:line="276" w:lineRule="auto"/>';
+    return "<w:p><w:pPr>" + pPr + "</w:pPr>" + runs.map(docxRunXml).join("") + "</w:p>";
+  }
+  async function pptxToDocxBlob(file, onProgress) {
+    if (typeof JSZip === "undefined") throw new Error(libMissing("JSZip"));
+    var slides = await pptxExtractSlides(file);
+    var zip = new JSZip();
+    var imageRels = [];
+    var imageCount = 0;
+    var body = "";
+    for (var s = 0; s < slides.length; s++) {
+      if (onProgress) onProgress(s / slides.length, "Menulis slide " + (s + 1) + " dari " + slides.length + "…");
+      await tick();
+      var slide = slides[s];
+      body += docxParaXml([{ text: slide.title || ("Slide " + (s + 1)) }], { style: "Heading1" });
+      for (var i = 0; i < slide.items.length; i++) {
+        var item = slide.items[i];
+        if (item.type === "para") {
+          var runs = item.runs.map(function (r) {
+            return { text: r.text, bold: r.bold, italic: r.italic, color: r.color,
+              size: r.size ? Math.min(r.size, 20) : null };
+          });
+          if (item.bullet) runs.unshift({ text: "•  " });
+          body += docxParaXml(runs, { indent: 360 + item.level * 360 });
+        } else if (item.type === "table") {
+          var cols = Math.max.apply(null, item.rows.map(function (r) { return r.length; }).concat([1]));
+          var colW = Math.floor(9360 / cols);
+          body += '<w:tbl><w:tblPr><w:tblW w:w="9360" w:type="dxa"/>' +
+            '<w:tblBorders>' + ["top", "left", "bottom", "right", "insideH", "insideV"].map(function (b) {
+              return '<w:' + b + ' w:val="single" w:sz="6" w:color="B9BEC7"/>';
+            }).join("") + "</w:tblBorders></w:tblPr><w:tblGrid>" +
+            Array(cols).fill('<w:gridCol w:w="' + colW + '"/>').join("") + "</w:tblGrid>";
+          item.rows.forEach(function (row, rIdx) {
+            body += "<w:tr>";
+            for (var c = 0; c < cols; c++) {
+              body += '<w:tc><w:tcPr><w:tcW w:w="' + colW + '" w:type="dxa"/></w:tcPr>' +
+                docxParaXml([{ text: row[c] || "", bold: rIdx === 0 }]) + "</w:tc>";
+            }
+            body += "</w:tr>";
+          });
+          body += "</w:tbl>" + docxParaXml([{ text: "" }]);
+        } else if (item.type === "image") {
+          imageCount++;
+          var ext = (item.path.match(/\.(\w+)$/) || [null, "png"])[1].toLowerCase();
+          if (ext === "jpeg") ext = "jpg";
+          var mediaName = "media/image" + imageCount + "." + ext;
+          zip.file("word/" + mediaName, item.blob);
+          var rid = "rIdImg" + imageCount;
+          imageRels.push({ id: rid, target: mediaName, ext: ext });
+          var cx = 5486400, cy = 3657600; // 6 x 4 inci (EMU), disesuaikan rasio asli di bawah
+          try {
+            var loaded = await loadImageBlob(item.blob);
+            var ratio = loaded.img.naturalHeight / loaded.img.naturalWidth;
+            cy = Math.round(cx * ratio);
+            if (cy > 4114800) { cy = 4114800; cx = Math.round(cy / ratio); }
+            URL.revokeObjectURL(loaded.url);
+          } catch (e) { /* pakai ukuran bawaan */ }
+          body += '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="160"/></w:pPr><w:r><w:drawing>' +
+            '<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0">' +
+            '<wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + imageCount + '" name="Gambar ' + imageCount + '"/>' +
+            '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+            '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+            '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+            '<pic:nvPicPr><pic:cNvPr id="' + imageCount + '" name="image' + imageCount + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+            '<pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+            '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+            '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
+            "</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>";
+        }
+      }
+      if (s < slides.length - 1) body += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    }
+    var documentXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>' +
+      body +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
+      '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr>' +
+      "</w:body></w:document>";
+    var stylesXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/>' +
+      '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/></w:rPr></w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/>' +
+      '<w:pPr><w:spacing w:before="240" w:after="160"/><w:outlineLvl w:val="0"/></w:pPr>' +
+      '<w:rPr><w:b/><w:color w:val="1E2A5A"/><w:sz w:val="36"/></w:rPr></w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/>' +
+      '<w:pPr><w:spacing w:before="200" w:after="120"/><w:outlineLvl w:val="1"/></w:pPr>' +
+      '<w:rPr><w:b/><w:color w:val="4F46E5"/><w:sz w:val="28"/></w:rPr></w:style></w:styles>';
+    var exts = {};
+    imageRels.forEach(function (r) { exts[r.ext] = true; });
+    var contentTypes =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      Object.keys(exts).map(function (e) {
+        return '<Default Extension="' + e + '" ContentType="image/' + (e === "jpg" ? "jpeg" : e) + '"/>';
+      }).join("") +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+      "</Types>";
+    zip.file("[Content_Types].xml", contentTypes);
+    zip.file("_rels/.rels",
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      "</Relationships>");
+    zip.file("word/document.xml", documentXml);
+    zip.file("word/styles.xml", stylesXml);
+    zip.file("word/_rels/document.xml.rels",
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      imageRels.map(function (r) {
+        return '<Relationship Id="' + r.id + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="' + r.target + '"/>';
+      }).join("") + "</Relationships>");
+    return zip.generateAsync({
+      type: "blob", compression: "DEFLATE",
+      mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    });
+  }
+
+  /* ---------- DOCX -> PPTX (heading jadi slide, isi jadi poin) ---------- */
+  function inlineRuns(node, inherited) {
+    // Kumpulkan run teks berformat dari HTML hasil mammoth.
+    var runs = [];
+    function walk(el, fmt) {
+      Array.from(el.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          if (child.textContent) runs.push({ text: child.textContent, bold: fmt.bold, italic: fmt.italic, underline: fmt.underline });
+        } else if (child.nodeType === 1) {
+          var next = { bold: fmt.bold, italic: fmt.italic, underline: fmt.underline };
+          var tag = child.tagName.toLowerCase();
+          if (tag === "strong" || tag === "b") next.bold = true;
+          if (tag === "em" || tag === "i") next.italic = true;
+          if (tag === "u") next.underline = true;
+          if (tag === "br") runs.push({ text: "\n", bold: fmt.bold, italic: fmt.italic });
+          else walk(child, next);
+        }
+      });
+    }
+    walk(node, inherited || {});
+    return runs;
+  }
+  async function docxToPptxBlob(file, onProgress) {
+    if (typeof mammoth === "undefined") throw new Error(libMissing("mammoth (pembaca Word)"));
+    if (typeof PptxGenJS === "undefined") throw new Error(libMissing("PptxGenJS (pembuat PowerPoint)"));
+    if (onProgress) onProgress(0.05, "Membaca struktur dokumen…");
+    var result = await mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
+    var container = document.createElement("div");
+    container.innerHTML = result.value;
+    var blocks = Array.from(container.children);
+    if (!blocks.length) throw new Error("Dokumen Word ini kosong atau isinya tidak terbaca.");
+
+    // Kelompokkan blok menjadi slide: H1/H2 membuka slide baru.
+    var slides = [];
+    var current = null;
+    function newSlide(title) {
+      current = { title: title, bullets: [], images: [], tables: [] };
+      slides.push(current);
+      return current;
+    }
+    blocks.forEach(function (block) {
+      var tag = block.tagName.toLowerCase();
+      var text = block.textContent.trim();
+      var imgs = Array.from(block.querySelectorAll ? block.querySelectorAll("img") : []);
+      if (tag === "h1" || tag === "h2") {
+        newSlide(text || "Tanpa Judul");
+      } else if (tag === "table") {
+        if (!current) newSlide(baseName(file.name));
+        var rows = Array.from(block.querySelectorAll("tr")).map(function (tr) {
+          return Array.from(tr.querySelectorAll("th,td")).map(function (td) { return td.textContent.trim(); });
+        });
+        if (rows.length) current.tables.push(rows);
+      } else if (tag === "ul" || tag === "ol") {
+        if (!current) newSlide(baseName(file.name));
+        Array.from(block.querySelectorAll(":scope > li")).forEach(function (li) {
+          current.bullets.push({ runs: inlineRuns(li), level: 0 });
+          li.querySelectorAll(":scope > ul > li, :scope > ol > li").forEach(function (sub) {
+            current.bullets.push({ runs: inlineRuns(sub), level: 1 });
+          });
+        });
+      } else if (tag === "h3" || tag === "h4") {
+        if (!current) newSlide(baseName(file.name));
+        if (text) current.bullets.push({ runs: [{ text: text, bold: true }], level: 0, subhead: true });
+      } else if (text) {
+        if (!current) newSlide(baseName(file.name));
+        current.bullets.push({ runs: inlineRuns(block), level: 0 });
+      }
+      imgs.forEach(function (img) {
+        if (!current) newSlide(baseName(file.name));
+        if (img.getAttribute("src")) current.images.push(img.getAttribute("src"));
+      });
+    });
+    if (!slides.length) newSlide(baseName(file.name));
+
+    var pptx = new PptxGenJS();
+    pptx.defineLayout({ name: "WIDE", width: 13.333, height: 7.5 });
+    pptx.layout = "WIDE";
+    pptx.title = baseName(file.name);
+    var NAVY = "1E2A5A", ACCENT = "4F46E5", INK = "262626";
+
+    function addTitleBar(slide, title) {
+      slide.background = { color: "FFFFFF" };
+      slide.addShape("rect", { x: 0, y: 0, w: 13.333, h: 0.14, fill: { color: ACCENT }, line: { type: "none" } });
+      slide.addText(title, {
+        x: 0.6, y: 0.32, w: 12.1, h: 0.95, fontSize: 32, bold: true, color: NAVY,
+        fontFace: "Calibri", valign: "middle"
+      });
+    }
+    function bulletTextObjects(bullets) {
+      var objects = [];
+      bullets.forEach(function (bullet, idx) {
+        bullet.runs.forEach(function (run, rIdx) {
+          objects.push({
+            text: run.text,
+            options: {
+              bold: !!run.bold, italic: !!run.italic, underline: run.underline ? { style: "sng" } : undefined,
+              color: bullet.subhead ? ACCENT : INK,
+              fontSize: bullet.subhead ? 22 : 20,
+              bullet: rIdx === 0 ? { indent: 18 } : false,
+              indentLevel: bullet.level || 0,
+              breakLine: rIdx === bullet.runs.length - 1,
+              paraSpaceAfter: 8
+            }
+          });
+        });
+        if (!bullet.runs.length) {
+          objects.push({ text: "", options: { breakLine: true, fontSize: 20 } });
+        }
+      });
+      return objects;
+    }
+
+    var slideNo = 0;
+    slides.forEach(function (data, sIdx) {
+      // Pecah poin yang terlalu banyak ke slide lanjutan.
+      var chunks = [];
+      var chunk = [], chars = 0;
+      data.bullets.forEach(function (b) {
+        var len = b.runs.reduce(function (n, r) { return n + r.text.length; }, 0);
+        if (chunk.length >= 8 || (chars + len > 1100 && chunk.length)) {
+          chunks.push(chunk); chunk = []; chars = 0;
+        }
+        chunk.push(b); chars += len;
+      });
+      if (chunk.length || !chunks.length) chunks.push(chunk);
+      chunks.forEach(function (part, cIdx) {
+        var slide = pptx.addSlide();
+        slideNo++;
+        var isTitleSlide = sIdx === 0 && cIdx === 0 && slides.length > 1 && part.length <= 2;
+        if (isTitleSlide) {
+          slide.background = { color: NAVY };
+          slide.addText(data.title, {
+            x: 0.8, y: 2.4, w: 11.7, h: 1.6, fontSize: 44, bold: true, color: "FFFFFF",
+            fontFace: "Calibri", align: "center", valign: "middle"
+          });
+          if (part.length) {
+            slide.addText(bulletTextObjects(part).map(function (o) {
+              o.options.color = "E8ECF8"; o.options.bullet = false; o.options.align = "center";
+              return o;
+            }), { x: 1.6, y: 4.2, w: 10.1, h: 1.8, fontFace: "Calibri", align: "center" });
+          }
+        } else {
+          addTitleBar(slide, data.title + (cIdx > 0 ? " (lanjutan)" : ""));
+          if (part.length) {
+            slide.addText(bulletTextObjects(part), {
+              x: 0.7, y: 1.5, w: data.images.length && cIdx === 0 ? 7.4 : 11.9, h: 5.4,
+              fontFace: "Calibri", valign: "top", lineSpacingMultiple: 1.15
+            });
+          }
+          if (cIdx === 0 && data.images.length) {
+            data.images.slice(0, 2).forEach(function (src, imgIdx) {
+              slide.addImage({
+                data: src,
+                x: part.length ? 8.5 : 2.4, y: 1.6 + imgIdx * 2.75,
+                w: part.length ? 4.2 : 8.5, h: 2.6,
+                sizing: { type: "contain", w: part.length ? 4.2 : 8.5, h: 2.6 }
+              });
+            });
+          }
+        }
+        slide.addText(String(slideNo), {
+          x: 12.55, y: 6.95, w: 0.5, h: 0.35, fontSize: 12, color: "7C87A3",
+          fontFace: "Calibri", align: "right"
+        });
+      });
+      data.tables.forEach(function (rows) {
+        var slide = pptx.addSlide();
+        slideNo++;
+        addTitleBar(slide, data.title);
+        var cols = Math.max.apply(null, rows.map(function (r) { return r.length; }).concat([1]));
+        slide.addTable(rows.map(function (row, rIdx) {
+          return Array.from({ length: cols }, function (_, c) {
+            return {
+              text: row[c] || "",
+              options: {
+                bold: rIdx === 0, fontSize: 14, fontFace: "Calibri",
+                color: rIdx === 0 ? "FFFFFF" : INK,
+                fill: { color: rIdx === 0 ? NAVY : (rIdx % 2 ? "EEF1F8" : "FFFFFF") },
+                valign: "middle"
+              }
+            };
+          });
+        }), {
+          x: 0.6, y: 1.55, w: 12.1,
+          colW: Array(cols).fill(12.1 / cols),
+          border: { type: "solid", pt: 0.75, color: "B9BEC7" },
+          autoPage: true
+        });
+        slide.addText(String(slideNo), {
+          x: 12.55, y: 6.95, w: 0.5, h: 0.35, fontSize: 12, color: "7C87A3",
+          fontFace: "Calibri", align: "right"
+        });
+      });
+    });
+    if (onProgress) onProgress(0.92, "Menyusun " + slideNo + " slide…");
+    var blob = await pptx.write({ outputType: "blob" });
+    return blob;
+  }
+
+  /* ================= 7. WORD & POWERPOINT KE PDF ================= */
+  var officeItems = [];
+  function officeRefresh() {
+    renderFileList($("office-list"), officeItems, { onChange: officeRefresh });
+    $("office-run").disabled = officeItems.length === 0;
+  }
+  dropHandlers.office = function (files) {
+    var ok = files.filter(function (f) { return isDocx(f) || isPptx(f); });
+    if (!ok.length) {
+      showError("office", "Tidak ada file .docx atau .pptx yang ditemukan. Format lama .doc/.ppt perlu disimpan ulang sebagai .docx/.pptx dulu ya.");
+      return;
+    }
+    clearResult("office");
+    ok.forEach(function (f) {
+      officeItems.push({ file: f, sub: formatBytes(f.size) + " · " + (isDocx(f) ? "Word" : "PowerPoint") });
+    });
+    officeRefresh();
+  };
+  $("office-run").addEventListener("click", async function () {
+    var btn = $("office-run");
+    btn.disabled = true;
+    clearResult("office");
+    try {
+      var target = $("office-target").value;
+      var paper = $("office-paper").value;
+      var marginPt = parseInt($("office-margin").value, 10);
+      var wrong = officeItems.filter(function (item) {
+        return (target === "pptx" && !isDocx(item.file)) ||
+               (target === "docx" && !isPptx(item.file));
+      });
+      if (wrong.length) {
+        showError("office", target === "pptx"
+          ? "Untuk menjadi PowerPoint, masukkan file Word (.docx) saja. File yang tidak cocok: " +
+            wrong.map(function (i) { return i.file.name; }).join(", ")
+          : "Untuk menjadi Word, masukkan file PowerPoint (.pptx) saja. File yang tidak cocok: " +
+            wrong.map(function (i) { return i.file.name; }).join(", "));
+        return;
+      }
+      var results = [];
+      var totalBefore = 0;
+      for (var i = 0; i < officeItems.length; i++) {
+        var file = officeItems[i].file;
+        totalBefore += file.size;
+        var base = i / officeItems.length, span = 1 / officeItems.length;
+        var onProgress = (function (b, sp, name) {
+          return function (frac, status) {
+            setProgress("office", (b + frac * sp) * 96, name + " — " + status);
+          };
+        })(base, span, file.name);
+        setProgress("office", base * 96, "Mengubah " + file.name + "…");
+        await tick();
+        var blob;
+        if (target === "pptx") blob = await docxToPptxBlob(file, onProgress);
+        else if (target === "docx") blob = await pptxToDocxBlob(file, onProgress);
+        else blob = isDocx(file)
+          ? await docxToPdfBlob(file, paper, marginPt, onProgress)
+          : await pptxToPdfBlob(file, onProgress);
+        results.push({ name: baseName(file.name) + "." + target, blob: blob });
+      }
+      setProgress("office", 100, "Selesai");
+      var label = target === "pdf" ? "PDF" : target === "pptx" ? "PowerPoint" : "Word";
+      if (results.length === 1) {
+        showSuccess("office", {
+          title: "File " + label + " berhasil dibuat",
+          blob: results[0].blob,
+          filename: results[0].name,
+          before: totalBefore,
+          after: results[0].blob.size
+        });
+      } else {
+        if (typeof JSZip === "undefined") throw new Error(libMissing("JSZip"));
+        var zip = new JSZip();
+        var totalAfter = 0;
+        var usedNames = {}; results.forEach(function (r) { zip.file(uniqueName(r.name, usedNames), r.blob); totalAfter += r.blob.size; });
+        var zipBlob = await zip.generateAsync({ type: "blob" });
+        showSuccess("office", {
+          title: results.length + " file berhasil diubah menjadi " + label,
+          detail: "Semua hasil dibungkus dalam satu ZIP.",
+          blob: zipBlob,
+          filename: "hasil-konversi-" + target + ".zip",
+          before: totalBefore,
+          after: totalAfter
+        });
+      }
+    } catch (err) {
+      showError("office", "Gagal mengonversi file. (" + err.message + ")");
+    } finally {
+      btn.disabled = officeItems.length === 0;
+    }
+  });
+  $("office-reset").addEventListener("click", function () {
+    officeItems = [];
+    officeRefresh();
+    clearResult("office");
+  });
+
+  /* ================= 8. KOMPRES PDF & PPTX ================= */
+  var doccompressItems = [];
+  var doccompressResults = [];
+  function doccompressRefresh() {
+    renderFileList($("doccompress-list"), doccompressItems, { onChange: doccompressRefresh });
+    $("doccompress-run").disabled = doccompressItems.length === 0;
+  }
+  $("doccompress-quality").addEventListener("input", function () {
+    $("doccompress-quality-val").textContent = $("doccompress-quality").value + "%";
+  });
+  dropHandlers.doccompress = function (files) {
+    var ok = files.filter(function (f) { return isPdf(f) || isPptx(f); });
+    if (!ok.length) { showError("doccompress", "Tidak ada file PDF atau PPTX yang ditemukan di file tadi."); return; }
+    clearResult("doccompress");
+    ok.forEach(function (f) {
+      doccompressItems.push({ file: f, sub: formatBytes(f.size) + " · " + (isPdf(f) ? "PDF" : "PowerPoint") });
+    });
+    doccompressRefresh();
+  };
+
+  async function compressPdfBlob(file, mode, quality, dpi, onProgress) {
+    if (typeof PDFLib === "undefined") throw new Error(libMissing("pdf-lib"));
+    if (mode === "safe") {
+      var src = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+      var bytes = await src.save({ useObjectStreams: true });
+      return { blob: new Blob([bytes], { type: "application/pdf" }), note: "struktur dioptimasi, isi utuh" };
+    }
+    if (typeof pdfjsLib === "undefined") throw new Error(libMissing("pdf.js"));
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    var pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    var out = await PDFLib.PDFDocument.create();
+    var scale = dpi / 72;
+    for (var p = 1; p <= pdf.numPages; p++) {
+      if (onProgress) onProgress(p / pdf.numPages, "Mengompres halaman " + p + " dari " + pdf.numPages + "…");
+      await tick();
+      var page = await pdf.getPage(p);
+      var base = page.getViewport({ scale: 1 });
+      var viewport = page.getViewport({ scale: scale });
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+      var jpg = await canvasToBlob(canvas, "image/jpeg", quality);
+      var embedded = await out.embedJpg(await jpg.arrayBuffer());
+      var newPage = out.addPage([base.width, base.height]);
+      newPage.drawImage(embedded, { x: 0, y: 0, width: base.width, height: base.height });
+      canvas.width = 0; canvas.height = 0;
+    }
+    var rasterBlob = new Blob([await out.save({ useObjectStreams: true })], { type: "application/pdf" });
+    if (rasterBlob.size < file.size) {
+      return { blob: rasterBlob, note: pdf.numPages + " halaman digambar ulang " + dpi + " dpi" };
+    }
+    // PDF teks murni sering membesar bila digambar ulang: pakai hasil
+    // terkecil antara optimasi struktur dan file aslinya.
+    try {
+      var safe = await compressPdfBlob(file, "safe", quality, dpi, null);
+      if (safe.blob.size < file.size) {
+        return { blob: safe.blob, note: "gambar ulang lebih besar, dipakai optimasi struktur (teks utuh)" };
+      }
+    } catch (e) { /* abaikan, kembalikan aslinya */ }
+    return { blob: file, note: "sudah optimal, file asli dipertahankan" };
+  }
+
+  async function compressPptxBlob(file, quality, maxDim, onProgress) {
+    if (typeof JSZip === "undefined") throw new Error(libMissing("JSZip"));
+    var zip = await JSZip.loadAsync(await file.arrayBuffer());
+    var media = Object.keys(zip.files).filter(function (path) {
+      return /^ppt\/media\//i.test(path) && /\.(jpe?g|png|bmp)$/i.test(path) && !zip.files[path].dir;
+    });
+    var optimized = 0;
+    var renames = []; // PNG opak yang diubah menjadi JPEG: {from, to}
+    for (var i = 0; i < media.length; i++) {
+      if (onProgress) onProgress(media.length ? i / media.length : 1, "Mengompres gambar " + (i + 1) + " dari " + media.length + "…");
+      await tick();
+      var path = media[i];
+      var entry = zip.file(path);
+      var original = await entry.async("blob");
+      try {
+        var loaded = await loadImageBlob(original);
+        var w = loaded.img.naturalWidth, h = loaded.img.naturalHeight;
+        if (maxDim > 0 && Math.max(w, h) > maxDim) {
+          var ratio = maxDim / Math.max(w, h);
+          w = Math.round(w * ratio); h = Math.round(h * ratio);
+        }
+        var isPng = /\.png$/i.test(path);
+        var canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(loaded.img, 0, 0, w, h);
+        URL.revokeObjectURL(loaded.url);
+        // PNG tanpa transparansi (biasanya foto) jauh lebih kecil sebagai JPEG.
+        var toJpeg = !isPng;
+        if (isPng) {
+          try {
+            var pixels = ctx.getImageData(0, 0, w, h).data;
+            var opaque = true;
+            for (var px = 3; px < pixels.length; px += 4 * 37) {
+              if (pixels[px] < 250) { opaque = false; break; }
+            }
+            toJpeg = opaque;
+          } catch (e) { toJpeg = false; }
+        }
+        if (toJpeg && isPng) {
+          // Gambar ulang di atas latar putih agar tepi transparan tidak hitam.
+          var flat = document.createElement("canvas");
+          flat.width = w; flat.height = h;
+          var fctx = flat.getContext("2d");
+          fctx.fillStyle = "#ffffff";
+          fctx.fillRect(0, 0, w, h);
+          fctx.drawImage(canvas, 0, 0);
+          canvas = flat;
+        }
+        var recompressed = await canvasToBlob(canvas, toJpeg ? "image/jpeg" : "image/png", quality);
+        if (recompressed.size < original.size) {
+          if (toJpeg && isPng) {
+            var newPath = path.replace(/\.png$/i, ".jpg");
+            if (!zip.file(newPath)) {
+              zip.remove(path);
+              zip.file(newPath, recompressed);
+              renames.push({ from: path.split("/").pop(), to: newPath.split("/").pop() });
+              optimized++;
+            }
+          } else {
+            zip.file(path, recompressed);
+            optimized++;
+          }
+        }
+      } catch (imgErr) {
+        // Gambar yang tidak terbaca dibiarkan apa adanya.
+      }
+    }
+    if (renames.length) {
+      // Perbarui rujukan nama file gambar di semua .rels dan [Content_Types].xml.
+      var relPaths = Object.keys(zip.files).filter(function (p) { return /\.rels$/i.test(p); });
+      for (var r = 0; r < relPaths.length; r++) {
+        var relText = await zip.file(relPaths[r]).async("text");
+        var updated = relText;
+        renames.forEach(function (rn) { updated = updated.split(rn.from).join(rn.to); });
+        if (updated !== relText) zip.file(relPaths[r], updated);
+      }
+      var ctEntry = zip.file("[Content_Types].xml");
+      if (ctEntry) {
+        var ct = await ctEntry.async("text");
+        if (!/Extension="jpg"/i.test(ct)) {
+          ct = ct.replace("</Types>",
+            '<Default Extension="jpg" ContentType="image/jpeg"/></Types>');
+          zip.file("[Content_Types].xml", ct);
+        }
+      }
+    }
+    if (onProgress) onProgress(0.97, "Membungkus ulang presentasi…");
+    var blob = await zip.generateAsync({
+      type: "blob",
+      compression: "DEFLATE",
+      compressionOptions: { level: 9 },
+      mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    });
+    if (blob.size >= file.size) {
+      return { blob: file, note: "sudah optimal, file asli dipertahankan" };
+    }
+    return {
+      blob: blob,
+      note: media.length ? optimized + " dari " + media.length + " gambar diperkecil" : "tidak ada gambar di dalam slide"
+    };
+  }
+
+  $("doccompress-run").addEventListener("click", async function () {
+    var btn = $("doccompress-run");
+    btn.disabled = true;
+    clearResult("doccompress");
+    doccompressResults = [];
+    try {
+      var mode = $("doccompress-mode").value;
+      var quality = parseInt($("doccompress-quality").value, 10) / 100;
+      var dpi = parseInt($("doccompress-dpi").value, 10);
+      var maxDim = parseInt($("doccompress-maxdim").value, 10);
+      var totalBefore = 0, totalAfter = 0;
+      for (var i = 0; i < doccompressItems.length; i++) {
+        var file = doccompressItems[i].file;
+        totalBefore += file.size;
+        var base = i / doccompressItems.length, span = 1 / doccompressItems.length;
+        var onProgress = (function (b, sp, name) {
+          return function (frac, status) { setProgress("doccompress", (b + frac * sp) * 96, name + " — " + status); };
+        })(base, span, file.name);
+        setProgress("doccompress", base * 96, "Mengompres " + file.name + "…");
+        await tick();
+        var result = isPdf(file)
+          ? await compressPdfBlob(file, mode, quality, dpi, onProgress)
+          : await compressPptxBlob(file, quality, maxDim, onProgress);
+        var ext = isPdf(file) ? "pdf" : "pptx";
+        totalAfter += result.blob.size;
+        doccompressResults.push({
+          name: baseName(file.name) + "-kompres." + ext,
+          blob: result.blob, before: file.size, after: result.blob.size, note: result.note
+        });
+      }
+      hideProgress("doccompress");
+      var diff = totalBefore > 0 ? Math.round((1 - totalAfter / totalBefore) * 100) : 0;
+      var html = '<div class="result-box success"><h3>' + doccompressResults.length + " file selesai dikompres</h3>" +
+        '<div class="size-compare"><span>Total awal: <b>' + formatBytes(totalBefore) + "</b></span>" +
+        "<span>Total hasil: <b>" + formatBytes(totalAfter) + "</b></span>" +
+        (diff > 0 ? '<span class="save">Hemat ' + diff + "%</span>" : "") + "</div>" +
+        '<div class="compress-results">';
+      doccompressResults.forEach(function (r, idx) {
+        var d = r.before > 0 ? Math.round((1 - r.after / r.before) * 100) : 0;
+        var badge = d > 0
+          ? '<span class="save">−' + d + "%</span>"
+          : d < 0 ? '<span class="grow">+' + Math.abs(d) + "% (lebih besar — coba kualitas/resolusi lebih rendah)</span>" : "ukuran sama";
+        html += '<div class="compress-item"><div class="cmeta"><div class="cname">' + escapeHtml(r.name) + "</div>" +
+          '<div class="csub">' + formatBytes(r.before) + " → <b>" + formatBytes(r.after) + "</b> · " + badge + " · " + escapeHtml(r.note) + "</div></div>" +
+          '<button class="btn btn-download btn-small" type="button" data-dl="' + idx + '">Unduh</button></div>';
+      });
+      html += "</div>";
+      if (doccompressResults.length > 1) {
+        html += '<div class="result-actions" style="margin-top:14px"><button class="btn btn-download" type="button" id="doccompress-zip">Unduh Semua (ZIP)</button></div>';
+      }
+      html += "</div>";
+      $("doccompress-result").innerHTML = html;
+      $("doccompress-result").querySelectorAll("button[data-dl]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var r = doccompressResults[parseInt(b.getAttribute("data-dl"), 10)];
+          downloadBlob(r.blob, r.name);
+        });
+      });
+      var zipBtn = $("doccompress-zip");
+      if (zipBtn) {
+        zipBtn.addEventListener("click", async function () {
+          if (typeof JSZip === "undefined") { showError("doccompress", libMissing("JSZip")); return; }
+          var zip = new JSZip();
+          var usedNames = {}; doccompressResults.forEach(function (r) { zip.file(uniqueName(r.name, usedNames), r.blob); });
+          downloadBlob(await zip.generateAsync({ type: "blob" }), "file-terkompres.zip");
+        });
+      }
+      if (doccompressResults.length === 1) downloadBlob(doccompressResults[0].blob, doccompressResults[0].name);
+    } catch (err) {
+      showError("doccompress", "Gagal mengompres file — mungkin rusak atau terproteksi kata sandi. (" + err.message + ")");
+    } finally {
+      btn.disabled = doccompressItems.length === 0;
+    }
+  });
+  $("doccompress-reset").addEventListener("click", function () {
+    doccompressItems = [];
+    doccompressResults = [];
+    doccompressRefresh();
+    clearResult("doccompress");
+  });
+
+  /* ================= 9. ATUR URUTAN HALAMAN PDF ================= */
+  var reorderFile = null;
+  var reorderPages = [];   // urutan saat ini: {orig, thumb, rotation}
+  var reorderMaster = [];  // semua halaman asli, untuk mengembalikan urutan awal
+  var ICON_LEFT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+  var ICON_RIGHT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var ICON_ROTATE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>';
+
+  function reorderSummary() {
+    var order = reorderPages.map(function (p) { return p.orig; });
+    var isOriginal = reorderPages.length === reorderMaster.length &&
+      order.every(function (n, i) { return n === i + 1; }) &&
+      reorderPages.every(function (p) { return !p.rotation; });
+    $("reorder-summary").textContent = reorderPages.length === 0
+      ? "Semua halaman terhapus — kembalikan urutan awal atau reset untuk mulai lagi."
+      : reorderPages.length + " halaman" + (isOriginal
+        ? " · masih urutan asli, belum ada perubahan."
+        : " · urutan baru dari halaman asli: " + order.join(", ") + ".");
+    $("reorder-run").disabled = !(reorderFile && reorderPages.length > 0);
+  }
+  function reorderRender() {
+    var grid = $("reorder-grid");
+    grid.innerHTML = "";
+    reorderPages.forEach(function (page, idx) {
+      var card = document.createElement("div");
+      card.className = "page-card";
+      card.draggable = true;
+      card.innerHTML =
+        '<div class="thumb-wrap"><img src="' + page.thumb + '" alt="Thumbnail halaman asli ' + page.orig + '">' +
+        '<span class="pos-badge">' + (idx + 1) + "</span></div>" +
+        '<div class="orig-label">Halaman asli ' + page.orig +
+        (page.rotation ? " · diputar " + page.rotation + "°" : "") + "</div>" +
+        '<div class="card-btns">' +
+        '<button class="icon-btn" type="button" data-act="prev" aria-label="Geser ke posisi sebelumnya"' + (idx === 0 ? " disabled" : "") + ">" + ICON_LEFT + "</button>" +
+        '<button class="icon-btn" type="button" data-act="next" aria-label="Geser ke posisi berikutnya"' + (idx === reorderPages.length - 1 ? " disabled" : "") + ">" + ICON_RIGHT + "</button>" +
+        '<button class="icon-btn" type="button" data-act="rotate" aria-label="Putar halaman 90 derajat">' + ICON_ROTATE + "</button>" +
+        '<button class="icon-btn danger" type="button" data-act="remove" aria-label="Hapus halaman ini">' + ICON_X + "</button>" +
+        "</div>";
+      card.querySelectorAll("button[data-act]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var act = btn.getAttribute("data-act");
+          if (act === "prev" && idx > 0) reorderPages.splice(idx - 1, 0, reorderPages.splice(idx, 1)[0]);
+          else if (act === "next" && idx < reorderPages.length - 1) reorderPages.splice(idx + 1, 0, reorderPages.splice(idx, 1)[0]);
+          else if (act === "rotate") page.rotation = (page.rotation + 90) % 360;
+          else if (act === "remove") reorderPages.splice(idx, 1);
+          reorderRender();
+        });
+      });
+      card.addEventListener("dragstart", function (e) {
+        card.classList.add("dragging");
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", String(idx));
+      });
+      card.addEventListener("dragend", function () { card.classList.remove("dragging"); });
+      card.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        card.classList.add("dragover");
+      });
+      card.addEventListener("dragleave", function () { card.classList.remove("dragover"); });
+      card.addEventListener("drop", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        card.classList.remove("dragover");
+        var from = parseInt(e.dataTransfer.getData("text/plain"), 10);
+        if (isNaN(from) || from === idx) return;
+        reorderPages.splice(idx, 0, reorderPages.splice(from, 1)[0]);
+        reorderRender();
+      });
+      grid.appendChild(card);
+    });
+    reorderSummary();
+  }
+  $("reorder-reverse").addEventListener("click", function () {
+    reorderPages.reverse();
+    reorderRender();
+  });
+  $("reorder-restore").addEventListener("click", function () {
+    reorderMaster.forEach(function (p) { p.rotation = 0; });
+    reorderPages = reorderMaster.slice();
+    reorderRender();
+  });
+  dropHandlers.reorder = async function (files) {
+    var pdf = files.filter(isPdf)[0];
+    if (!pdf) { showError("reorder", "File yang dimasukkan bukan PDF. Pilih file berformat .pdf ya."); return; }
+    if (typeof pdfjsLib === "undefined") { showError("reorder", libMissing("pdf.js")); return; }
+    clearResult("reorder");
+    reorderFile = pdf;
+    reorderPages = [];
+    reorderMaster = [];
+    $("reorder-grid").innerHTML = "";
+    $("reorder-tools").hidden = true;
+    $("reorder-run").disabled = true;
+    $("reorder-name").value = baseName(pdf.name) + "-tersusun.pdf";
+    renderFileList($("reorder-list"), [{ file: pdf, sub: formatBytes(pdf.size) + " · membaca halaman…" }], {
+      onChange: function () { $("reorder-reset").click(); }
+    });
+    try {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      var doc = await pdfjsLib.getDocument({ data: await pdf.arrayBuffer() }).promise;
+      for (var p = 1; p <= doc.numPages; p++) {
+        setProgress("reorder", (p / doc.numPages) * 96, "Membuat thumbnail halaman " + p + " dari " + doc.numPages + "…");
+        await tick();
+        var page = await doc.getPage(p);
+        var base = page.getViewport({ scale: 1 });
+        var viewport = page.getViewport({ scale: 300 / base.width });
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        reorderMaster.push({ orig: p, thumb: canvas.toDataURL("image/jpeg", 0.75), rotation: 0 });
+        canvas.width = 0; canvas.height = 0;
+      }
+      reorderPages = reorderMaster.slice();
+      hideProgress("reorder");
+      renderFileList($("reorder-list"), [{ file: pdf, sub: formatBytes(pdf.size) + " · " + doc.numPages + " halaman" }], {
+        onChange: function () { $("reorder-reset").click(); }
+      });
+      $("reorder-tools").hidden = false;
+      reorderRender();
+    } catch (err) {
+      reorderFile = null;
+      showError("reorder", "PDF ini tidak bisa dibaca — mungkin rusak atau terproteksi kata sandi. (" + err.message + ")");
+    }
+  };
+  $("reorder-run").addEventListener("click", async function () {
+    if (!reorderFile || !reorderPages.length) return;
+    if (typeof PDFLib === "undefined") { showError("reorder", libMissing("pdf-lib")); return; }
+    var btn = $("reorder-run");
+    btn.disabled = true;
+    clearResult("reorder");
+    try {
+      setProgress("reorder", 30, "Menyusun " + reorderPages.length + " halaman…");
+      await tick();
+      var src = await PDFLib.PDFDocument.load(await reorderFile.arrayBuffer(), { ignoreEncryption: true });
+      var out = await PDFLib.PDFDocument.create();
+      var copied = await out.copyPages(src, reorderPages.map(function (p) { return p.orig - 1; }));
+      copied.forEach(function (page, i) {
+        if (reorderPages[i].rotation) {
+          var current = page.getRotation().angle || 0;
+          page.setRotation(PDFLib.degrees((current + reorderPages[i].rotation) % 360));
+        }
+        out.addPage(page);
+      });
+      setProgress("reorder", 90, "Menyimpan PDF…");
+      await tick();
+      var blob = new Blob([await out.save()], { type: "application/pdf" });
+      setProgress("reorder", 100, "Selesai");
+      showSuccess("reorder", {
+        title: "Urutan baru tersimpan — " + reorderPages.length + " halaman",
+        detail: "Urutan halaman asli: " + reorderPages.map(function (p) { return p.orig; }).join(", ") + ".",
+        blob: blob,
+        filename: ensureExt($("reorder-name").value, "pdf"),
+        before: reorderFile.size,
+        after: blob.size
+      });
+    } catch (err) {
+      showError("reorder", "Gagal menyimpan urutan baru. (" + err.message + ")");
+    } finally {
+      reorderSummary();
+    }
+  });
+  $("reorder-reset").addEventListener("click", function () {
+    reorderFile = null;
+    reorderPages = [];
+    reorderMaster = [];
+    $("reorder-list").innerHTML = "";
+    $("reorder-grid").innerHTML = "";
+    $("reorder-tools").hidden = true;
+    $("reorder-run").disabled = true;
+    clearResult("reorder");
+  });
+
 })();
 </script>
 </body>
