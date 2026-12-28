@@ -830,13 +830,13 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
       <div>
         <p><b>Berbeda dari sembilan alat lain di halaman ini, alat ini mengunggah file ke server</b> untuk diproses LibreOffice dan pemeriksaan tata letak otomatis. Jangan pakai alat ini untuk dokumen yang tidak boleh meninggalkan perangkatmu — alat <b>Word ⇄ PowerPoint ⇄ PDF</b> di atas tetap pilihan privatnya karena bekerja 100% di browser.</p>
-        <p>Servernya gratis dan bisa tidur saat lama sepi, jadi permintaan pertama dapat menunggu lebih lama (sekitar semenit) sebelum proses berjalan. Maksimal satu file .docx/.pptx berukuran 25 MB per proses.</p>
+        <p>File yang diunggah dan PDF hasilnya dihapus otomatis dari server maksimal 1 jam sesudah proses selesai, jadi unduh hasilnya segera begitu jadi — sesudah terhapus, file harus diunggah ulang untuk dibuatkan lagi. Servernya gratis dan bisa tidur saat lama sepi, jadi permintaan pertama dapat menunggu lebih lama (sekitar semenit) sebelum proses berjalan. Maksimal satu file .docx/.pptx berukuran 50 MB per proses.</p>
       </div>
     </div>
     <div class="dropzone" data-drop="precise" tabindex="0" role="button" aria-label="Pilih file Word atau PowerPoint untuk dikonversi presisi di server">
       <div class="dz-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div>
       <div class="dz-title">Jatuhkan satu file .docx / .pptx di sini</div>
-      <div class="dz-sub">atau <span class="browse">klik untuk memilih file</span> · maksimal 25 MB</div>
+      <div class="dz-sub">atau <span class="browse">klik untuk memilih file</span> · maksimal 50 MB</div>
       <input type="file" id="precise-input" accept=".docx,.pptx,.doc,.ppt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation">
     </div>
     <ul class="file-list" id="precise-list"></ul>
@@ -3413,7 +3413,7 @@
   // Satu-satunya alat yang memakai server: file diunggah ke backend
   // LibreOffice + pemeriksaan tata letak otomatis (maks. 2x perbaikan).
   const AGENTIC_API_URL = "https://konverter-dokumen-api-production.up.railway.app";
-  var PRECISE_MAX_BYTES = 25 * 1024 * 1024;
+  var PRECISE_MAX_BYTES = 50 * 1024 * 1024;
   var preciseItem = null;
   var preciseBusy = false;
   var preciseRunId = 0; // dinaikkan saat reset agar polling lama berhenti
@@ -3462,7 +3462,7 @@
       preciseItem = null;
       preciseRefresh();
       preciseShowError("File “" + file.name + "” berukuran " + formatBytes(file.size) +
-        ", melebihi batas 25 MB untuk alat server ini. Perkecil dulu — misalnya dengan alat Kompres PDF & PPTX untuk presentasi — atau pakai alat Word ⇄ PowerPoint ⇄ PDF yang bekerja di browser.");
+        ", melebihi batas 50 MB untuk alat server ini. Perkecil dulu — misalnya dengan alat Kompres PDF & PPTX untuk presentasi — atau pakai alat Word ⇄ PowerPoint ⇄ PDF yang bekerja di browser.");
       return;
     }
     clearResult("precise");
@@ -3526,7 +3526,12 @@
     if (!res.ok) {
       var detail = data && (data.detail || data.error || data.message);
       if (Array.isArray(detail)) detail = detail.map(function (d) { return d.msg || JSON.stringify(d); }).join("; ");
-      throw new Error(detail ? String(detail) : "Server menjawab dengan status " + res.status + ".");
+      // Tandai sebagai jawaban server (bukan kegagalan jaringan) agar pesannya
+      // ditampilkan apa adanya — misalnya batas laju unggahan (429) atau
+      // file yang sudah kedaluwarsa dan terhapus dari server.
+      var serverErr = new Error(detail ? String(detail) : "Server menjawab dengan status " + res.status + ".");
+      serverErr.status = res.status;
+      throw serverErr;
     }
     return data || {};
   }
@@ -3554,6 +3559,7 @@
         job = await preciseFetchJson(AGENTIC_API_URL + "/api/jobs", { method: "POST", body: form });
       } catch (err) {
         if (runId !== preciseRunId) return;
+        if (err.status) throw err; // pesan server (mis. 429 batas laju) tampil apa adanya
         throw new Error(preciseNetworkMessage(err));
       }
       if (!job.id) throw new Error("Server tidak memberikan nomor proses, jadi statusnya tidak bisa dipantau. Coba lagi ya.");
@@ -3581,8 +3587,11 @@
           job = await preciseFetchJson(AGENTIC_API_URL + "/api/jobs/" + encodeURIComponent(job.id));
           consecutiveFailures = 0;
         } catch (err) {
+          // Batas laju (429) dan file kedaluwarsa/terhapus (404/410) tidak akan
+          // pulih dengan dicoba lagi — tampilkan pesan servernya apa adanya.
+          if (err.status === 429 || err.status === 404 || err.status === 410) throw err;
           consecutiveFailures++;
-          if (consecutiveFailures >= 5) throw new Error(preciseNetworkMessage(err));
+          if (consecutiveFailures >= 5) throw err.status ? err : new Error(preciseNetworkMessage(err));
           setProgress("precise", pct, "Koneksi ke server tersendat, mencoba lagi…");
         }
       }
@@ -3606,6 +3615,7 @@
           : "Pemeriksaan tata letak tidak menemukan masalah yang tersisa.") +
         "</div>" +
         '<div class="size-compare">' + meta.join("") + "</div>" +
+        '<p class="hint" style="margin:0 0 14px">Unduh sekarang ya — file unggahan dan PDF hasil ini dihapus otomatis dari server maksimal 1 jam sesudah proses selesai.</p>' +
         '<div class="result-actions"><a class="btn btn-download" href="' + escapeHtml(downloadUrl) +
         '" download="' + escapeHtml(filename) + '">' +
         '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>' +

@@ -1,13 +1,25 @@
 from __future__ import annotations
 
 import shutil
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .config import settings
 from .converter import convert_to_pdf
 from .fixer import fix_document
 from .inspector import inspect_pdf
-from .store import Job, now_iso
+from .store import Job
+
+# Antrean job: hanya MAX_CONCURRENT_JOBS konversi berjalan bersamaan,
+# sisanya menunggu di antrean dengan status "queued" (bukan gagal),
+# agar server gratis tidak kehabisan memori oleh banyak LibreOffice.
+_executor = ThreadPoolExecutor(
+    max_workers=settings.max_concurrent_jobs, thread_name_prefix="job"
+)
+
+
+def submit_job(job: Job) -> None:
+    _executor.submit(run_job, job)
 
 
 def run_job(job: Job) -> None:
@@ -84,7 +96,7 @@ def run_job(job: Job) -> None:
         final_path = job.work_dir / "result.pdf"
         shutil.copyfile(best_pdf, final_path)
         job.result_path = final_path
-        job.finished_at = now_iso()
+        job.mark_finished()
         remaining = [i for i in job.issues if i.severity in {"medium", "high"}]
         if remaining:
             job.event(
@@ -98,5 +110,5 @@ def run_job(job: Job) -> None:
             job.event("done", "Selesai. Tata letak lolos pemeriksaan.", "", 100)
     except Exception as exc:
         job.error = str(exc)
-        job.finished_at = now_iso()
+        job.mark_finished()
         job.event("failed", "Konversi gagal.", str(exc), job.progress)
