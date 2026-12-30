@@ -299,6 +299,43 @@
   .docx-render a{color:#1a56db;text-decoration:none}
   .docx-render blockquote{margin:0 0 .65em;padding-left:1em;border-left:3px solid #ccc;color:#444}
 
+  /* ---------- Peringatan batch besar & daftar kegagalan ---------- */
+  .batch-note{
+    display:none;margin-top:14px;border:1px solid var(--amber);background:var(--amber-soft);
+    border-radius:12px;padding:11px 14px;font-size:.88rem;color:var(--ink);
+  }
+  .batch-note.show{display:block}
+  .fail-list{margin:10px 0 0;padding:12px 14px;border:1px solid var(--rose);background:var(--rose-soft);
+    border-radius:12px;font-size:.88rem;color:var(--ink)}
+  .fail-list b{color:var(--rose)}
+  .fail-list ul{margin:6px 0 0;padding-left:1.2em}
+  .fail-list li{margin-bottom:4px;word-break:break-word}
+  .fail-list .retry-btn{margin-left:8px;min-height:32px;padding:4px 12px;border-radius:8px;
+    border:1px solid var(--rose);background:var(--surface);color:var(--rose);
+    font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+  .guide-line{margin-top:14px}
+  .page-card .thumb-wrap .thumb-wait{
+    min-height:150px;display:grid;place-items:center;color:var(--ink-3);
+    font-size:.82rem;font-weight:700;text-align:center;padding:12px;
+  }
+
+  /* ---------- Panduan batas ---------- */
+  details.guide{
+    margin-top:26px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:6px 20px;
+  }
+  details.guide summary{
+    cursor:pointer;font-weight:800;font-size:.98rem;padding:14px 0;list-style:none;
+    display:flex;align-items:center;gap:9px;
+  }
+  details.guide summary::-webkit-details-marker{display:none}
+  details.guide summary .chev{transition:transform .15s ease;color:var(--accent);flex:none}
+  details.guide[open] summary .chev{transform:rotate(90deg)}
+  details.guide .guide-body{padding:0 0 18px;color:var(--ink-2);font-size:.9rem}
+  details.guide .guide-body p{margin:0 0 10px}
+  details.guide ul{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:7px}
+  details.guide li b{color:var(--ink)}
+
   footer{margin-top:40px;text-align:center;color:var(--ink-3);font-size:.84rem}
 
   @media (max-width:860px){
@@ -435,6 +472,7 @@
       <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
+    <p class="hint guide-line">Patokan aman: di HP sekitar 20 berkas atau total 50 MB sekali jalan; di desktop bisa jauh lebih banyak. Ini bukan batas kaku — batch yang lebih besar tetap boleh dicoba.</p>
     <div class="result" id="merge-result"></div>
   </section>
 
@@ -482,6 +520,7 @@
       <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
+    <p class="hint guide-line">PDF ratusan halaman tetap ringan di alat ini. Untuk PDF di atas 400 halaman, pilihan halaman lewat kotak rentang saja agar tampilannya tidak berat.</p>
     <div class="result" id="split-result"></div>
   </section>
 
@@ -532,6 +571,7 @@
       <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
+    <p class="hint guide-line">Patokan aman: di HP sekitar 20 foto kamera sekali jalan; di desktop 50 foto pun biasanya lancar. Foto WebP diubah menjadi JPEG di dalam PDF agar ukurannya tidak membengkak.</p>
     <div class="result" id="imgpdf-result"></div>
   </section>
 
@@ -579,6 +619,7 @@
       <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
+    <p class="hint guide-line">Patokan aman: di HP sekitar 50 halaman pada resolusi Tinggi; resolusi Cetak untuk dokumen pendek saja. Halaman yang gagal digambar akan dicoba lagi pada resolusi lebih rendah, dan sisanya tetap bisa diunduh.</p>
     <div class="result" id="pdfimg-result"></div>
   </section>
 
@@ -628,6 +669,7 @@
       <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
+    <p class="hint guide-line">Patokan aman: di HP sekitar 20 foto kamera sekali jalan; di desktop 30 foto lebih pun bisa. Format WebP paling kecil tetapi encode-nya paling lambat; PNG untuk foto biasanya justru membesar.</p>
     <div class="result" id="compress-result"></div>
   </section>
 
@@ -671,6 +713,7 @@
       <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
+    <p class="hint guide-line">Patokan aman: di HP sampai sekitar 30 ribu baris; di desktop 100 ribu baris pun bisa, hanya butuh waktu. Hasil Excel untuk data besar otomatis dikompresi agar ukurannya jauh lebih kecil.</p>
     <div class="result" id="sheet-result"></div>
   </section>
 
@@ -722,6 +765,7 @@
       <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
+    <p class="hint guide-line">Patokan aman: di HP 1–3 dokumen sekali jalan, apalagi Word yang panjang; di desktop bisa lebih banyak. Dokumen sangat panjang atau rumit lebih setia hasilnya lewat alat Presisi (Server).</p>
     <div class="result" id="office-result"></div>
   </section>
 
@@ -777,6 +821,7 @@
       <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
+    <p class="hint guide-line">Patokan aman: di HP 1 berkas besar sekali jalan; di desktop beberapa berkas sekaligus bisa. PDF teks murni biasanya sudah optimal — alat ini akan memberi tahu bila gambar ulang tidak menguntungkan.</p>
     <div class="result" id="doccompress-result"></div>
   </section>
 
@@ -817,6 +862,7 @@
       <div class="progress-top"><span class="pstatus">Memproses…</span><span class="ppct">0%</span></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
+    <p class="hint guide-line">Thumbnail halaman dimuat seperlunya saat digulir, jadi PDF ratusan halaman tetap ringan dibuka. Patokan aman di HP sekitar 150 halaman.</p>
     <div class="result" id="reorder-result"></div>
   </section>
 
@@ -849,8 +895,30 @@
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
     <div class="job-notes" id="precise-notes" aria-live="polite"></div>
+    <p class="hint guide-line">Satu berkas .docx/.pptx maksimal 50 MB per proses — batas ini dari servernya, bukan dari halaman ini.</p>
     <div class="result" id="precise-result"></div>
   </section>
+
+
+  <details class="guide" id="panduan-batas">
+    <summary><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Panduan batas aman tiap alat</summary>
+    <div class="guide-body">
+      <p>Sembilan alat di halaman ini bekerja di browser perangkatmu sendiri, jadi batasnya bukan kuota dari kami — melainkan memori dan kecepatan perangkat yang membuka halaman ini. Angka di bawah adalah patokan nyaman hasil pengujian, <b>bukan batas kaku</b>: batch yang lebih besar tetap boleh dicoba, dan bila ada berkas yang gagal, hasil berkas lain tetap bisa diunduh. Di HP, tutup tab dan aplikasi lain dulu untuk batch besar.</p>
+      <ul>
+        <li><b>Gabung PDF</b> — HP: ±20 berkas / total 50 MB. Desktop: 50 berkas atau PDF 400 halaman pun lancar.</li>
+        <li><b>Pisah PDF</b> — ringan sampai ratusan halaman; di atas 400 halaman pilihan lewat kotak rentang.</li>
+        <li><b>Gambar ke PDF</b> — HP: ±20 foto kamera. Desktop: ±50 foto. Hasil PDF kira-kira sebesar total foto aslinya.</li>
+        <li><b>PDF ke Gambar</b> — HP: ±50 halaman resolusi Tinggi. Resolusi Cetak (288 dpi) untuk dokumen pendek saja; ZIP hasilnya bisa puluhan MB.</li>
+        <li><b>Kompres Gambar</b> — HP: ±20 foto kamera. Desktop: ±30 foto. WebP paling kecil tetapi paling lambat; PNG untuk foto biasanya membesar.</li>
+        <li><b>Spreadsheet</b> — HP: ±30 ribu baris. Desktop: 100 ribu baris bisa, memuatnya butuh beberapa detik dan memori besar.</li>
+        <li><b>Word ⇄ PowerPoint ⇄ PDF</b> — HP: 1–3 dokumen. Word yang sangat panjang (puluhan halaman) lama dirender di browser; alat Presisi (Server) lebih cocok untuk itu.</li>
+        <li><b>Kompres PDF &amp; PPTX</b> — HP: 1 berkas besar sekali jalan. PDF berisi foto paling terasa hematnya; PDF teks murni biasanya sudah optimal.</li>
+        <li><b>Atur Urutan Halaman PDF</b> — HP: ±150 halaman. Thumbnail dimuat seperlunya saat digulir.</li>
+        <li><b>Word/PPTX ke PDF Presisi (Server)</b> — satu berkas maksimal 50 MB per proses, karena berkasnya diunggah dan diproses di server.</li>
+      </ul>
+      <p style="margin-top:12px">Bila proses terasa lama, itu biasanya karena perangkat sedang bekerja keras, bukan macet — bilah progres menunjukkan tahapnya. Bila satu berkas rusak atau terkunci kata sandi, alat akan menyebut nama berkasnya dan tetap menyelesaikan berkas lain dalam batch yang sama.</p>
+    </div>
+  </details>
 
   <footer>Konverter Dokumen · sembilan alat diproses di browser kamu · alat presisi server ditandai jelas · tanpa akun</footer>
 </div>
@@ -922,6 +990,25 @@
     return new Promise(function (resolve) { setTimeout(resolve, 10); });
   }
 
+  // Versi hemat waktu dari tick(): hanya benar-benar menunggu bila sudah
+  // lebih dari ~60 ms sejak jeda terakhir. Pada batch ratusan halaman,
+  // jeda tetap 10 ms per halaman saja bisa menambah beberapa detik.
+  function makeYielder() {
+    var last = Date.now();
+    return async function () {
+      var now = Date.now();
+      if (now - last >= 60) {
+        last = now;
+        await tick();
+        last = Date.now();
+      }
+    };
+  }
+
+  function freeCanvas(canvas) {
+    if (canvas) { canvas.width = 0; canvas.height = 0; }
+  }
+
   function setProgress(tool, pct, status) {
     var wrap = $(tool + "-progress");
     if (!wrap) return;
@@ -947,7 +1034,19 @@
     hideProgress(tool);
   }
 
+  // Daftar berkas yang gagal di dalam batch yang sebagian berhasil.
+  function failuresHtml(failures) {
+    if (!failures || !failures.length) return "";
+    return '<div class="fail-list"><b>' + failures.length +
+      " berkas tidak ikut diproses:</b><ul>" +
+      failures.map(function (f) {
+        return "<li><b>" + escapeHtml(f.name) + "</b> — " + escapeHtml(f.reason) + "</li>";
+      }).join("") + "</ul></div>";
+  }
+
   // Kotak hasil sukses standar: judul, perbandingan ukuran, tombol unduh.
+  // Hasil divalidasi dulu (tanda format + jumlah isi ZIP) sebelum diunduh
+  // otomatis, supaya berkas rusak tidak ditawarkan diam-diam.
   function showSuccess(tool, opts) {
     hideProgress(tool);
     var sizeHtml = "";
@@ -966,14 +1065,22 @@
       '<div class="result-box success"><h3>' + escapeHtml(opts.title) + "</h3>" +
       (opts.detail ? '<div style="font-size:.9rem;color:var(--ink-2)">' + escapeHtml(opts.detail) + "</div>" : "") +
       sizeHtml +
-      '<div class="result-actions"><button class="btn btn-download" type="button" id="' + tool + '-download">' +
+      failuresHtml(opts.failures) +
+      '<div class="result-actions" style="margin-top:14px"><button class="btn btn-download" type="button" id="' + tool + '-download">' +
       '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>' +
       "Unduh " + escapeHtml(opts.filename) + "</button></div></div>";
     $(tool + "-download").addEventListener("click", function () {
       downloadBlob(opts.blob, opts.filename);
     });
-    // Langsung unduh juga secara otomatis agar terasa instan.
-    downloadBlob(opts.blob, opts.filename);
+    // Validasi hasil, lalu langsung unduh agar terasa instan.
+    validateResultBlob(opts.blob, opts.validateKind, opts.validateEntries).then(function (problem) {
+      if (problem) {
+        showError(tool, "Hasil konversi tidak lolos pemeriksaan (" + problem +
+          "), jadi tidak diunduh. Coba proses lagi dengan batch yang lebih kecil ya.");
+        return;
+      }
+      downloadBlob(opts.blob, opts.filename);
+    });
   }
 
   function libMissing(name) {
@@ -1134,49 +1241,311 @@
     });
   }
 
+  /* ================= Keandalan batch & pesan kesalahan ================= */
+
+  // Peringatan dini batch besar: tampil di bawah daftar berkas, tidak
+  // menghalangi — pengguna tetap boleh lanjut.
+  function batchNote(tool, message) {
+    var list = $(tool + "-list");
+    if (!list) return;
+    var note = $(tool + "-note");
+    if (!note) {
+      note = document.createElement("div");
+      note.className = "batch-note";
+      note.id = tool + "-note";
+      note.setAttribute("role", "status");
+      list.parentNode.insertBefore(note, list.nextSibling);
+    }
+    if (message) {
+      note.textContent = message;
+      note.classList.add("show");
+    } else {
+      note.textContent = "";
+      note.classList.remove("show");
+    }
+  }
+
+  function totalSize(items) {
+    return items.reduce(function (sum, it) { return sum + (it.file ? it.file.size : it.size || 0); }, 0);
+  }
+
+  // Peringatan umum berdasarkan jumlah berkas + total ukuran.
+  function warnBatch(tool, items, maxFiles, maxBytes, what) {
+    var total = totalSize(items);
+    if (items.length > maxFiles || total > maxBytes) {
+      batchNote(tool, "Batch ini tergolong besar (" + items.length + " " + what + ", total " +
+        formatBytes(total) + "). Tetap boleh dilanjutkan, tetapi di HP prosesnya bisa lama " +
+        "atau kehabisan memori — bila gagal, bagi menjadi beberapa batch yang lebih kecil.");
+    } else {
+      batchNote(tool, null);
+    }
+  }
+
+  async function readSliceText(file, start, end) {
+    try {
+      var buf = await file.slice(start, end).arrayBuffer();
+      return new TextDecoder("latin1").decode(buf);
+    } catch (e) { return ""; }
+  }
+
+  // Pesan spesifik untuk PDF yang gagal dibaca: kosong, bukan PDF,
+  // terkunci kata sandi, atau rusak. Mengembalikan kalimat siap tampil.
+  async function pdfProblem(file, err) {
+    var msg = (err && err.message) || "";
+    if (file.size === 0) return "berkasnya kosong (0 byte)";
+    if (/password|encrypted|encryption/i.test(msg)) {
+      return "PDF terkunci kata sandi — buka kuncinya dulu (misalnya simpan ulang tanpa kata sandi), lalu masukkan lagi";
+    }
+    var head = await readSliceText(file, 0, Math.min(file.size, 1024));
+    if (head.indexOf("%PDF-") === -1) {
+      return "isinya bukan PDF yang valid (mungkin berkas lain yang diganti namanya menjadi .pdf)";
+    }
+    var tail = await readSliceText(file, Math.max(0, file.size - 65536), file.size);
+    if (tail.indexOf("/Encrypt") !== -1 || head.indexOf("/Encrypt") !== -1) {
+      return "PDF terkunci kata sandi — buka kuncinya dulu (misalnya simpan ulang tanpa kata sandi), lalu masukkan lagi";
+    }
+    return "PDF rusak atau tidak lengkap (mungkin unduhannya terputus)";
+  }
+
+  // Pesan spesifik untuk berkas Office (.docx/.pptx) yang gagal dibaca.
+  async function officeProblem(file, err) {
+    var msg = (err && err.message) || "";
+    if (file.size === 0) return "berkasnya kosong (0 byte)";
+    var head = await readSliceText(file, 0, 4);
+    if (head.slice(0, 2) !== "PK") {
+      return "isinya bukan dokumen Office yang valid (mungkin berkas lain yang diganti namanya)";
+    }
+    if (/password|encrypted/i.test(msg)) {
+      return "dokumen terproteksi kata sandi — hilangkan proteksinya dulu, lalu masukkan lagi";
+    }
+    return "berkas rusak atau tidak lengkap (mungkin unduhannya terputus)";
+  }
+
+  function imageProblem(file, err) {
+    if (file.size === 0) return "berkasnya kosong (0 byte)";
+    return "gambar rusak atau formatnya tidak terbaca browser";
+  }
+
+  // Validasi hasil sebelum ditawarkan unduh. Mengembalikan null bila beres,
+  // atau kalimat masalahnya. kind: "pdf" | "zip" | "image" | null.
+  async function validateResultBlob(blob, kind, expectedEntries) {
+    if (!blob || blob.size === 0) return "berkas hasil kosong";
+    try {
+      if (kind === "pdf" || kind === "zip") {
+        var head = new TextDecoder("latin1").decode(await blob.slice(0, 5).arrayBuffer());
+        if (kind === "pdf" && head.indexOf("%PDF-") !== 0) return "tanda format PDF tidak ditemukan";
+        if (kind === "zip" && head.slice(0, 2) !== "PK") return "tanda format ZIP tidak ditemukan";
+      }
+      if (kind === "zip" && expectedEntries != null && blob.size < 250 * 1024 * 1024 &&
+          typeof JSZip !== "undefined") {
+        var zip = await JSZip.loadAsync(blob);
+        var count = Object.keys(zip.files).filter(function (p) { return !zip.files[p].dir; }).length;
+        if (count !== expectedEntries) {
+          return "isi ZIP hanya " + count + " dari " + expectedEntries + " berkas yang seharusnya";
+        }
+      }
+    } catch (e) {
+      return "berkas hasil tidak bisa dibuka ulang untuk diperiksa";
+    }
+    return null;
+  }
+
+  // Bungkus berkas-berkas hasil menjadi ZIP dengan penjaga ukuran/jumlah,
+  // lalu validasi isinya sebelum dikembalikan.
+  async function makeZipBlob(entries, onProgress) {
+    if (typeof JSZip === "undefined") throw new Error(libMissing("JSZip"));
+    var total = entries.reduce(function (sum, e) { return sum + e.blob.size; }, 0);
+    if (entries.length > 60000) {
+      throw new Error("Jumlah berkas hasil (" + entries.length.toLocaleString("id-ID") +
+        ") terlalu banyak untuk satu ZIP. Bagi prosesnya menjadi beberapa bagian ya.");
+    }
+    if (total > 1800 * 1024 * 1024) {
+      throw new Error("Total hasil (" + formatBytes(total) + ") terlalu besar untuk dibungkus " +
+        "satu ZIP di browser. Turunkan resolusi/kualitasnya atau bagi menjadi beberapa proses ya.");
+    }
+    var zip = new JSZip();
+    var used = {};
+    entries.forEach(function (e) { zip.file(uniqueName(e.name, used), e.blob); });
+    var blob = await zip.generateAsync({ type: "blob", streamFiles: true }, function (meta) {
+      if (onProgress) onProgress(meta.percent);
+    });
+    var problem = await validateResultBlob(blob, "zip", entries.length);
+    if (problem) throw new Error("ZIP hasil tidak lolos pemeriksaan: " + problem + ".");
+    return blob;
+  }
+
+  // Baca dimensi gambar dari header berkasnya (JPEG/PNG/WebP) tanpa
+  // mendekode pikselnya. Mengembalikan null bila tidak dikenali.
+  async function imageHeaderSize(blob) {
+    try {
+      var buf = new Uint8Array(await blob.slice(0, 262144).arrayBuffer());
+      // PNG: IHDR di offset 16.
+      if (buf.length > 24 && buf[0] === 0x89 && buf[1] === 0x50) {
+        var pw = (buf[16] << 24) | (buf[17] << 16) | (buf[18] << 8) | buf[19];
+        var ph = (buf[20] << 24) | (buf[21] << 16) | (buf[22] << 8) | buf[23];
+        if (pw > 0 && ph > 0) return { width: pw, height: ph };
+      }
+      // WebP: VP8X / VP8L / VP8 .
+      if (buf.length > 30 && buf[0] === 0x52 && buf[8] === 0x57) {
+        var fourcc = String.fromCharCode(buf[12], buf[13], buf[14], buf[15]);
+        if (fourcc === "VP8X") {
+          return { width: 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16)),
+                   height: 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16)) };
+        }
+        if (fourcc === "VP8L") {
+          var bits = buf[21] | (buf[22] << 8) | (buf[23] << 16) | (buf[24] << 24);
+          return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+        }
+        if (fourcc === "VP8 " && buf.length > 30) {
+          return { width: (buf[26] | (buf[27] << 8)) & 0x3fff,
+                   height: (buf[28] | (buf[29] << 8)) & 0x3fff };
+        }
+      }
+      // JPEG: cari penanda SOF0/SOF2.
+      if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+        var i = 2;
+        while (i + 9 < buf.length) {
+          if (buf[i] !== 0xff) { i++; continue; }
+          var marker = buf[i + 1];
+          if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+            return { height: (buf[i + 5] << 8) | buf[i + 6],
+                     width: (buf[i + 7] << 8) | buf[i + 8] };
+          }
+          if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd9)) { i += 2; continue; }
+          var len = (buf[i + 2] << 8) | buf[i + 3];
+          if (len < 2) break;
+          i += 2 + len;
+        }
+      }
+    } catch (e) { /* abaikan */ }
+    return null;
+  }
+
+  // Dekode gambar dengan batas dimensi terpanjang. Memakai createImageBitmap
+  // agar browser bisa mendekode langsung pada ukuran kecil (hemat memori);
+  // jatuh ke elemen <img> bila tidak tersedia.
+  async function decodeImage(blob, maxDim) {
+    if (typeof createImageBitmap === "function") {
+      try {
+        var size = maxDim > 0 ? await imageHeaderSize(blob) : null;
+        var opts = { imageOrientation: "from-image" };
+        if (size && Math.max(size.width, size.height) > maxDim) {
+          var ratio = maxDim / Math.max(size.width, size.height);
+          opts.resizeWidth = Math.max(1, Math.round(size.width * ratio));
+          opts.resizeHeight = Math.max(1, Math.round(size.height * ratio));
+          opts.resizeQuality = "high";
+        } else if (!size && maxDim > 0 && maxDim <= 512) {
+          // Dimensi tak terbaca dari header (mis. BMP): paksa lebar kecil
+          // untuk thumbnail; gambar kecil bisa ter-upscale sedikit, tidak apa.
+          opts.resizeWidth = maxDim;
+          opts.resizeQuality = "high";
+        }
+        var bmp = await createImageBitmap(blob, opts);
+        return { img: bmp, width: bmp.width, height: bmp.height,
+                 origWidth: size ? size.width : bmp.width,
+                 origHeight: size ? size.height : bmp.height,
+                 close: function () { if (bmp.close) bmp.close(); } };
+      } catch (e) { /* jatuh ke jalur <img> di bawah */ }
+    }
+    var loaded = await loadImageBlob(blob);
+    return { img: loaded.img, width: loaded.img.naturalWidth, height: loaded.img.naturalHeight,
+             origWidth: loaded.img.naturalWidth, origHeight: loaded.img.naturalHeight,
+             close: function () { URL.revokeObjectURL(loaded.url); } };
+  }
+
+  // Thumbnail kecil (lebar maks. size px) sebagai object URL, agar daftar
+  // berkas tidak mendekode foto resolusi penuh hanya untuk pratinjau 44 px.
+  async function makeThumbUrl(file, size) {
+    try {
+      var decoded = await decodeImage(file, size || 96);
+      var canvas = document.createElement("canvas");
+      canvas.width = decoded.width;
+      canvas.height = decoded.height;
+      canvas.getContext("2d").drawImage(decoded.img, 0, 0);
+      decoded.close();
+      var blob = await canvasToBlob(canvas, "image/jpeg", 0.72);
+      freeCanvas(canvas);
+      return URL.createObjectURL(blob);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Isi thumbnail item-item baru satu per satu (berurutan, hemat memori),
+  // lalu gambar ulang daftarnya.
+  async function fillThumbs(items, refresh) {
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].thumb === undefined) {
+        items[i].thumb = await makeThumbUrl(items[i].file, 96);
+        refresh();
+      }
+    }
+  }
+
   /* ================= 1. GABUNG PDF ================= */
   var mergeItems = [];
   function mergeRefresh() {
     renderFileList($("merge-list"), mergeItems, { reorderable: true, onChange: mergeRefresh });
     $("merge-run").disabled = mergeItems.length < 2;
+    warnBatch("merge", mergeItems, 40, 60 * 1024 * 1024, "berkas");
   }
   dropHandlers.merge = function (files) {
     var pdfs = files.filter(isPdf);
     if (!pdfs.length) { showError("merge", "File yang dimasukkan bukan PDF. Pilih file berformat .pdf ya."); return; }
     clearResult("merge");
-    pdfs.forEach(function (f) { mergeItems.push({ file: f, sub: formatBytes(f.size) + " · membaca halaman…" }); });
-    mergeRefresh();
-    // Isi jumlah halaman tiap file (informasi saja; kegagalan tidak menghalangi).
-    mergeItems.forEach(function (item) {
-      if (item.pages != null || typeof PDFLib === "undefined") return;
-      item.file.arrayBuffer().then(function (buf) {
-        return PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
-      }).then(function (doc) {
-        item.pages = doc.getPageCount();
-        item.sub = formatBytes(item.file.size) + " · " + item.pages + " halaman";
-        mergeRefresh();
-      }).catch(function () {
-        item.sub = formatBytes(item.file.size) + " · halaman tidak terbaca (mungkin terproteksi)";
-        mergeRefresh();
-      });
+    var fresh = pdfs.map(function (f) {
+      var item = { file: f, sub: formatBytes(f.size) + " · membaca halaman…" };
+      mergeItems.push(item);
+      return item;
     });
+    mergeRefresh();
+    // Isi jumlah halaman tiap file satu per satu (berurutan agar berkas
+    // besar tidak dibaca semuanya sekaligus ke memori).
+    (async function () {
+      for (var i = 0; i < fresh.length; i++) {
+        var item = fresh[i];
+        if (typeof PDFLib === "undefined") { item.sub = formatBytes(item.file.size); continue; }
+        try {
+          var doc = await PDFLib.PDFDocument.load(await item.file.arrayBuffer(), { ignoreEncryption: true });
+          item.pages = doc.getPageCount();
+          item.sub = formatBytes(item.file.size) + " · " + item.pages + " halaman";
+        } catch (err) {
+          item.sub = formatBytes(item.file.size) + " · " + (await pdfProblem(item.file, err));
+        }
+        mergeRefresh();
+      }
+    })();
   };
   $("merge-run").addEventListener("click", async function () {
     if (typeof PDFLib === "undefined") { showError("merge", libMissing("pdf-lib")); return; }
     var btn = $("merge-run");
     btn.disabled = true;
     clearResult("merge");
+    var failures = [];
     try {
       var out = await PDFLib.PDFDocument.create();
       var totalBefore = 0;
+      var succeeded = 0;
+      var yieldNow = makeYielder();
       for (var i = 0; i < mergeItems.length; i++) {
         var item = mergeItems[i];
         totalBefore += item.file.size;
         setProgress("merge", (i / mergeItems.length) * 90, "Menggabungkan " + item.file.name + "…");
-        await tick();
-        var src = await PDFLib.PDFDocument.load(await item.file.arrayBuffer(), { ignoreEncryption: true });
-        var pages = await out.copyPages(src, src.getPageIndices());
-        pages.forEach(function (p) { out.addPage(p); });
+        await yieldNow();
+        try {
+          var src = await PDFLib.PDFDocument.load(await item.file.arrayBuffer(), { ignoreEncryption: true });
+          var pages = await out.copyPages(src, src.getPageIndices());
+          pages.forEach(function (p) { out.addPage(p); });
+          succeeded++;
+        } catch (err) {
+          // Satu berkas bermasalah tidak menggagalkan seluruh gabungan.
+          failures.push({ name: item.file.name, reason: await pdfProblem(item.file, err) });
+        }
+      }
+      if (!succeeded) {
+        showError("merge", "Tidak ada PDF yang berhasil digabung. " +
+          failures.map(function (f) { return "“" + f.name + "”: " + f.reason + "."; }).join(" "));
+        return;
       }
       setProgress("merge", 96, "Menyimpan dokumen…");
       await tick();
@@ -1184,14 +1553,17 @@
       var blob = new Blob([bytes], { type: "application/pdf" });
       setProgress("merge", 100, "Selesai");
       showSuccess("merge", {
-        title: "Berhasil digabung menjadi " + out.getPageCount() + " halaman",
+        title: "Berhasil digabung menjadi " + out.getPageCount() + " halaman" +
+          (failures.length ? " dari " + succeeded + " berkas" : ""),
         blob: blob,
         filename: ensureExt($("merge-name").value, "pdf"),
         before: totalBefore,
-        after: blob.size
+        after: blob.size,
+        failures: failures,
+        validateKind: "pdf"
       });
     } catch (err) {
-      showError("merge", "Gagal menggabungkan PDF. Salah satu file mungkin rusak atau terproteksi kata sandi. (" + err.message + ")");
+      showError("merge", "Gagal menggabungkan PDF. (" + err.message + ")");
     } finally {
       btn.disabled = mergeItems.length < 2;
     }
@@ -1209,15 +1581,23 @@
 
   function splitSummary() {
     var n = splitSelected.size;
+    var chosen = Array.from(splitSelected).sort(function (a, b) { return a - b; });
     $("split-summary").textContent = n === 0
       ? "Belum ada halaman yang dipilih dari total " + splitTotalPages + " halaman."
       : n + " dari " + splitTotalPages + " halaman dipilih: " +
-        Array.from(splitSelected).sort(function (a, b) { return a - b; }).join(", ");
+        chosen.slice(0, 24).join(", ") + (n > 24 ? ", … dan " + (n - 24) + " halaman lain" : "");
     $("split-run").disabled = !(splitFile && n > 0);
   }
   function splitRenderChips() {
     var wrap = $("split-chips");
     wrap.innerHTML = "";
+    if (splitTotalPages > 400) {
+      // Ribuan tombol halaman membuat tampilan berat, terutama di HP.
+      wrap.innerHTML = '<p class="hint" style="margin:0">Dokumen ini ' + splitTotalPages +
+        " halaman, jadi tombol per halaman disembunyikan agar tetap ringan. " +
+        "Pilih halaman lewat kotak rentang di atas, misalnya 1, 3, 5-7.</p>";
+      return;
+    }
     for (var p = 1; p <= splitTotalPages; p++) {
       (function (page) {
         var chip = document.createElement("button");
@@ -1300,9 +1680,14 @@
       $("split-picker").hidden = false;
       splitRenderChips();
       splitSummary();
+      batchNote("split", splitTotalPages > 200
+        ? "Dokumen ini " + splitTotalPages + " halaman. Mengekstrak semuanya sebagai ZIP " +
+          "per halaman bisa memakan waktu dan memori besar di HP — pertimbangkan mengambil " +
+          "halaman yang dibutuhkan saja."
+        : null);
     } catch (err) {
       splitFile = null;
-      showError("split", "PDF ini tidak bisa dibaca — mungkin rusak atau terproteksi kata sandi. (" + err.message + ")");
+      showError("split", "PDF “" + pdf.name + "” tidak bisa dibaca: " + (await pdfProblem(pdf, err)) + ".");
     }
   };
   $("split-run").addEventListener("click", async function () {
@@ -1326,30 +1711,47 @@
         showSuccess("split", {
           title: pages.length + " halaman berhasil diekstrak",
           blob: blob,
-          filename: baseName(splitFile.name) + "-halaman-" + pages.join("-") + ".pdf",
+          filename: pages.length <= 10
+            ? baseName(splitFile.name) + "-halaman-" + pages.join("-") + ".pdf"
+            : baseName(splitFile.name) + "-" + pages.length + "-halaman-terpilih.pdf",
           before: splitFile.size,
-          after: blob.size
+          after: blob.size,
+          validateKind: "pdf"
         });
       } else {
-        if (typeof JSZip === "undefined") { showError("split", libMissing("JSZip")); return; }
-        var zip = new JSZip();
+        var entries = [];
+        var failures = [];
+        var yieldNow = makeYielder();
         for (var i = 0; i < pages.length; i++) {
-          setProgress("split", (i / pages.length) * 90, "Membuat PDF halaman " + pages[i] + "…");
-          await tick();
-          var single = await PDFLib.PDFDocument.create();
-          var cp = await single.copyPages(src, [pages[i] - 1]);
-          single.addPage(cp[0]);
-          zip.file(baseName(splitFile.name) + "-halaman-" + pages[i] + ".pdf", await single.save());
+          setProgress("split", (i / pages.length) * 88, "Membuat PDF halaman " + pages[i] + "…");
+          await yieldNow();
+          try {
+            var single = await PDFLib.PDFDocument.create();
+            var cp = await single.copyPages(src, [pages[i] - 1]);
+            single.addPage(cp[0]);
+            entries.push({
+              name: baseName(splitFile.name) + "-halaman-" + pages[i] + ".pdf",
+              blob: new Blob([await single.save()], { type: "application/pdf" })
+            });
+          } catch (err) {
+            failures.push({ name: "Halaman " + pages[i], reason: "tidak bisa diekstrak (" + err.message + ")" });
+          }
         }
-        setProgress("split", 95, "Membungkus ZIP…");
-        var zipBlob = await zip.generateAsync({ type: "blob" });
+        if (!entries.length) throw new Error("Tidak ada halaman yang berhasil diekstrak.");
+        setProgress("split", 94, "Membungkus ZIP…");
+        var zipBlob = await makeZipBlob(entries, function (pct) {
+          setProgress("split", 94 + pct * 0.06, "Membungkus ZIP…");
+        });
         setProgress("split", 100, "Selesai");
         showSuccess("split", {
-          title: pages.length + " file PDF halaman berhasil dibuat",
+          title: entries.length + " file PDF halaman berhasil dibuat",
           blob: zipBlob,
           filename: baseName(splitFile.name) + "-terpisah.zip",
           before: splitFile.size,
-          after: zipBlob.size
+          after: zipBlob.size,
+          failures: failures,
+          validateKind: "zip",
+          validateEntries: entries.length
         });
       }
     } catch (err) {
@@ -1366,6 +1768,7 @@
     $("split-picker").hidden = true;
     $("split-range").value = "";
     $("split-run").disabled = true;
+    batchNote("split", null);
     clearResult("split");
   });
 
@@ -1374,21 +1777,26 @@
   function imgpdfRefresh() {
     renderFileList($("imgpdf-list"), imgpdfItems, { reorderable: true, onChange: imgpdfRefresh });
     $("imgpdf-run").disabled = imgpdfItems.length === 0;
+    warnBatch("imgpdf", imgpdfItems, 20, 60 * 1024 * 1024, "gambar");
   }
   dropHandlers.imgpdf = function (files) {
     var imgs = files.filter(isImage);
     if (!imgs.length) { showError("imgpdf", "Tidak ada gambar JPG, PNG, atau WebP yang ditemukan di file tadi."); return; }
     clearResult("imgpdf");
-    imgs.forEach(function (f) {
-      imgpdfItems.push({ file: f, sub: formatBytes(f.size), thumb: URL.createObjectURL(f) });
+    var fresh = imgs.map(function (f) {
+      var item = { file: f, sub: formatBytes(f.size) };
+      imgpdfItems.push(item);
+      return item;
     });
     imgpdfRefresh();
+    fillThumbs(fresh, imgpdfRefresh);
   };
   $("imgpdf-run").addEventListener("click", async function () {
     if (typeof PDFLib === "undefined") { showError("imgpdf", libMissing("pdf-lib")); return; }
     var btn = $("imgpdf-run");
     btn.disabled = true;
     clearResult("imgpdf");
+    var failures = [];
     try {
       var paper = $("imgpdf-paper").value;
       var margin = parseInt($("imgpdf-margin").value, 10);
@@ -1396,45 +1804,75 @@
       var SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
       var doc = await PDFLib.PDFDocument.create();
       var totalBefore = 0;
+      var succeeded = 0;
+      var yieldNow = makeYielder();
       for (var i = 0; i < imgpdfItems.length; i++) {
         var file = imgpdfItems[i].file;
         totalBefore += file.size;
         setProgress("imgpdf", (i / imgpdfItems.length) * 92, "Menambahkan " + file.name + "…");
-        await tick();
-        var embedded;
-        var isJpg = file.type === "image/jpeg" || /\.jpe?g$/i.test(file.name);
-        var isPng = file.type === "image/png" || /\.png$/i.test(file.name);
-        if (isJpg) {
-          embedded = await doc.embedJpg(await file.arrayBuffer());
-        } else if (isPng) {
-          embedded = await doc.embedPng(await file.arrayBuffer());
-        } else {
-          // WebP dan format lain: gambar ulang lewat canvas menjadi PNG.
-          var loaded = await loadImage(file);
-          var canvas = document.createElement("canvas");
-          canvas.width = loaded.img.naturalWidth;
-          canvas.height = loaded.img.naturalHeight;
-          canvas.getContext("2d").drawImage(loaded.img, 0, 0);
-          URL.revokeObjectURL(loaded.url);
-          var pngBlob = await canvasToBlob(canvas, "image/png");
-          embedded = await doc.embedPng(await pngBlob.arrayBuffer());
+        await yieldNow();
+        try {
+          var embedded;
+          var isJpg = file.type === "image/jpeg" || /\.jpe?g$/i.test(file.name);
+          var isPng = file.type === "image/png" || /\.png$/i.test(file.name);
+          if (isJpg) {
+            embedded = await doc.embedJpg(await file.arrayBuffer());
+          } else if (isPng) {
+            embedded = await doc.embedPng(await file.arrayBuffer());
+          } else {
+            // WebP tidak bisa ditanam langsung. Dulu diubah menjadi PNG,
+            // yang membuat PDF foto membengkak berkali-kali lipat; sekarang
+            // menjadi JPEG berkualitas tinggi di atas latar putih.
+            embedded = null;
+            var lastErr = null;
+            var caps = [0, 2048];
+            for (var c = 0; c < caps.length && !embedded; c++) {
+              var decoded = null, canvas = null;
+              try {
+                decoded = await decodeImage(file, caps[c]);
+                canvas = document.createElement("canvas");
+                canvas.width = decoded.width;
+                canvas.height = decoded.height;
+                var ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(decoded.img, 0, 0);
+                var jpgBlob = await canvasToBlob(canvas, "image/jpeg", 0.88);
+                embedded = await doc.embedJpg(await jpgBlob.arrayBuffer());
+              } catch (err) {
+                lastErr = err; // coba lagi dengan dimensi dibatasi (hemat memori)
+              } finally {
+                if (decoded) decoded.close();
+                freeCanvas(canvas);
+              }
+            }
+            if (!embedded) throw lastErr || new Error("gambar tidak terbaca");
+          }
+          var iw = embedded.width, ih = embedded.height;
+          var pageW, pageH, drawW, drawH, x, y;
+          if (paper === "fit") {
+            pageW = iw; pageH = ih;
+            drawW = iw; drawH = ih; x = 0; y = 0;
+          } else {
+            pageW = SIZES[paper][0]; pageH = SIZES[paper][1];
+            if (autoOrient && iw > ih) { var tmp = pageW; pageW = pageH; pageH = tmp; }
+            var availW = pageW - margin * 2, availH = pageH - margin * 2;
+            var scale = Math.min(availW / iw, availH / ih);
+            drawW = iw * scale; drawH = ih * scale;
+            x = (pageW - drawW) / 2;
+            y = (pageH - drawH) / 2;
+          }
+          var page = doc.addPage([pageW, pageH]);
+          page.drawImage(embedded, { x: x, y: y, width: drawW, height: drawH });
+          succeeded++;
+        } catch (err) {
+          failures.push({ name: file.name, reason: imageProblem(file, err) });
         }
-        var iw = embedded.width, ih = embedded.height;
-        var pageW, pageH, drawW, drawH, x, y;
-        if (paper === "fit") {
-          pageW = iw; pageH = ih;
-          drawW = iw; drawH = ih; x = 0; y = 0;
-        } else {
-          pageW = SIZES[paper][0]; pageH = SIZES[paper][1];
-          if (autoOrient && iw > ih) { var tmp = pageW; pageW = pageH; pageH = tmp; }
-          var availW = pageW - margin * 2, availH = pageH - margin * 2;
-          var scale = Math.min(availW / iw, availH / ih);
-          drawW = iw * scale; drawH = ih * scale;
-          x = (pageW - drawW) / 2;
-          y = (pageH - drawH) / 2;
-        }
-        var page = doc.addPage([pageW, pageH]);
-        page.drawImage(embedded, { x: x, y: y, width: drawW, height: drawH });
+      }
+      if (!succeeded) {
+        showError("imgpdf", "Tidak ada gambar yang berhasil dijadikan PDF. " +
+          failures.map(function (f) { return "“" + f.name + "”: " + f.reason + "."; }).join(" "));
+        return;
       }
       setProgress("imgpdf", 97, "Menyimpan PDF…");
       await tick();
@@ -1446,7 +1884,9 @@
         blob: blob,
         filename: ensureExt($("imgpdf-name").value, "pdf"),
         before: totalBefore,
-        after: blob.size
+        after: blob.size,
+        failures: failures,
+        validateKind: "pdf"
       });
     } catch (err) {
       showError("imgpdf", "Gagal membuat PDF dari gambar. (" + err.message + ")");
@@ -1463,21 +1903,54 @@
 
   /* ================= 4. PDF KE GAMBAR ================= */
   var pdfimgFile = null;
+  var pdfimgPages = 0;
+  function pdfimgWarn() {
+    if (!pdfimgFile || !pdfimgPages) { batchNote("pdfimg", null); return; }
+    var scale = parseFloat($("pdfimg-scale").value);
+    var est = pdfimgPages * scale * scale;
+    batchNote("pdfimg", est > 260
+      ? "Dokumen ini " + pdfimgPages + " halaman pada resolusi yang dipilih. Tetap boleh " +
+        "dilanjutkan, tetapi di HP prosesnya bisa lama dan ZIP hasilnya besar — " +
+        "pertimbangkan resolusi lebih rendah atau pisah dokumennya dulu."
+      : null);
+  }
   $("pdfimg-quality").addEventListener("input", function () {
     $("pdfimg-quality-val").textContent = $("pdfimg-quality").value + "%";
   });
   $("pdfimg-format").addEventListener("change", function () {
     $("pdfimg-quality-field").style.display = $("pdfimg-format").value === "image/jpeg" ? "" : "none";
   });
-  dropHandlers.pdfimg = function (files) {
+  $("pdfimg-scale").addEventListener("change", pdfimgWarn);
+  dropHandlers.pdfimg = async function (files) {
     var pdf = files.filter(isPdf)[0];
     if (!pdf) { showError("pdfimg", "File yang dimasukkan bukan PDF. Pilih file berformat .pdf ya."); return; }
     clearResult("pdfimg");
     pdfimgFile = pdf;
-    renderFileList($("pdfimg-list"), [{ file: pdf }], {
+    pdfimgPages = 0;
+    renderFileList($("pdfimg-list"), [{ file: pdf, sub: formatBytes(pdf.size) + " · membaca halaman…" }], {
       onChange: function () { $("pdfimg-reset").click(); }
     });
     $("pdfimg-run").disabled = false;
+    if (typeof pdfjsLib === "undefined") return;
+    try {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      var doc = await pdfjsLib.getDocument({ data: await pdf.arrayBuffer() }).promise;
+      pdfimgPages = doc.numPages;
+      await doc.destroy();
+      if (pdfimgFile === pdf) {
+        renderFileList($("pdfimg-list"), [{ file: pdf, sub: formatBytes(pdf.size) + " · " + pdfimgPages + " halaman" }], {
+          onChange: function () { $("pdfimg-reset").click(); }
+        });
+        pdfimgWarn();
+      }
+    } catch (err) {
+      if (pdfimgFile === pdf) {
+        pdfimgFile = null;
+        $("pdfimg-run").disabled = true;
+        showError("pdfimg", "PDF “" + pdf.name + "” tidak bisa dibaca: " + (await pdfProblem(pdf, err)) + ".");
+      }
+    }
   };
   $("pdfimg-run").addEventListener("click", async function () {
     if (!pdfimgFile) return;
@@ -1486,6 +1959,7 @@
     var btn = $("pdfimg-run");
     btn.disabled = true;
     clearResult("pdfimg");
+    var pdf = null;
     try {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -1494,52 +1968,80 @@
       var scale = parseFloat($("pdfimg-scale").value);
       var quality = parseInt($("pdfimg-quality").value, 10) / 100;
       setProgress("pdfimg", 3, "Membuka PDF…");
-      var data = await pdfimgFile.arrayBuffer();
-      var pdf = await pdfjsLib.getDocument({ data: data }).promise;
+      pdf = await pdfjsLib.getDocument({ data: await pdfimgFile.arrayBuffer() }).promise;
       var total = pdf.numPages;
-      var zip = new JSZip();
+      var entries = [];
+      var failures = [];
       var pad = String(total).length;
+      var yieldNow = makeYielder();
       for (var p = 1; p <= total; p++) {
-        setProgress("pdfimg", 3 + ((p - 1) / total) * 88, "Merender halaman " + p + " dari " + total + "…");
-        await tick();
-        var page = await pdf.getPage(p);
-        var viewport = page.getViewport({ scale: scale });
-        var canvas = document.createElement("canvas");
-        canvas.width = Math.floor(viewport.width);
-        canvas.height = Math.floor(viewport.height);
-        var ctx = canvas.getContext("2d");
-        // Latar putih agar halaman transparan tidak jadi hitam di JPG.
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-        var blob = await canvasToBlob(canvas, format, quality);
-        var num = String(p).padStart(pad, "0");
-        zip.file(baseName(pdfimgFile.name) + "-halaman-" + num + "." + ext, blob);
-        canvas.width = 0; canvas.height = 0;
+        setProgress("pdfimg", 3 + ((p - 1) / total) * 86, "Merender halaman " + p + " dari " + total + "…");
+        await yieldNow();
+        var blob = null;
+        var lastErr = null;
+        // Bila render/encode gagal (biasanya memori), coba lagi separuh
+        // resolusi; halaman yang tetap gagal dilewati, sisanya tetap jadi.
+        var scales = [scale, Math.max(0.75, scale / 2)];
+        for (var a = 0; a < scales.length && !blob; a++) {
+          var page = null, canvas = null;
+          try {
+            page = await pdf.getPage(p);
+            var viewport = page.getViewport({ scale: scales[a] });
+            canvas = document.createElement("canvas");
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            var ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+            blob = await canvasToBlob(canvas, format, quality);
+          } catch (err) {
+            lastErr = err;
+          } finally {
+            freeCanvas(canvas);
+            if (page && page.cleanup) page.cleanup();
+          }
+        }
+        if (blob) {
+          var num = String(p).padStart(pad, "0");
+          entries.push({ name: baseName(pdfimgFile.name) + "-halaman-" + num + "." + ext, blob: blob });
+        } else {
+          failures.push({ name: "Halaman " + p,
+            reason: "gagal digambar walau resolusi diturunkan (" + (lastErr ? lastErr.message : "tidak diketahui") + ")" });
+        }
       }
-      setProgress("pdfimg", 94, "Membungkus " + total + " gambar ke ZIP…");
+      if (!entries.length) {
+        throw new Error("Semua halaman gagal digambar. Coba resolusi yang lebih rendah ya.");
+      }
+      setProgress("pdfimg", 92, "Membungkus " + entries.length + " gambar ke ZIP…");
       await tick();
-      var zipBlob = await zip.generateAsync({ type: "blob" }, function (meta) {
-        setProgress("pdfimg", 94 + meta.percent * 0.06, "Membungkus ZIP…");
+      var zipBlob = await makeZipBlob(entries, function (pct) {
+        setProgress("pdfimg", 92 + pct * 0.08, "Membungkus ZIP…");
       });
       setProgress("pdfimg", 100, "Selesai");
       showSuccess("pdfimg", {
-        title: total + " halaman berhasil diubah menjadi gambar " + ext.toUpperCase(),
+        title: entries.length + " halaman berhasil diubah menjadi gambar " + ext.toUpperCase(),
         blob: zipBlob,
         filename: baseName(pdfimgFile.name) + "-gambar.zip",
         before: pdfimgFile.size,
-        after: zipBlob.size
+        after: zipBlob.size,
+        failures: failures,
+        validateKind: "zip",
+        validateEntries: entries.length
       });
     } catch (err) {
-      showError("pdfimg", "Gagal merender PDF menjadi gambar — mungkin file rusak, terproteksi, atau terlalu besar untuk memori browser. (" + err.message + ")");
+      showError("pdfimg", "Gagal merender PDF menjadi gambar. (" + err.message + ")");
     } finally {
+      if (pdf) { try { await pdf.destroy(); } catch (e) { /* abaikan */ } }
       btn.disabled = !pdfimgFile;
     }
   });
   $("pdfimg-reset").addEventListener("click", function () {
     pdfimgFile = null;
+    pdfimgPages = 0;
     $("pdfimg-list").innerHTML = "";
     $("pdfimg-run").disabled = true;
+    batchNote("pdfimg", null);
     clearResult("pdfimg");
   });
 
@@ -1549,6 +2051,13 @@
   function compressRefresh() {
     renderFileList($("compress-list"), compressItems, { onChange: compressRefresh });
     $("compress-run").disabled = compressItems.length === 0;
+    if ($("compress-format").value === "image/png" && compressItems.length > 3) {
+      batchNote("compress", "Format PNG untuk foto biasanya menghasilkan berkas yang jauh " +
+        "lebih besar dari aslinya dan memakan banyak memori. Untuk foto, JPG atau WebP " +
+        "hampir selalu pilihan yang lebih ringan — PNG cocok untuk gambar dengan teks/garis tegas.");
+    } else {
+      warnBatch("compress", compressItems, 20, 60 * 1024 * 1024, "gambar");
+    }
   }
   $("compress-quality").addEventListener("input", function () {
     $("compress-quality-val").textContent = $("compress-quality").value + "%";
@@ -1557,72 +2066,141 @@
     var isPng = $("compress-format").value === "image/png";
     $("compress-quality-field").style.opacity = isPng ? "0.45" : "";
     $("compress-quality").disabled = isPng;
+    compressRefresh();
   });
   dropHandlers.compress = function (files) {
     var imgs = files.filter(isImage);
     if (!imgs.length) { showError("compress", "Tidak ada gambar JPG, PNG, atau WebP yang ditemukan di file tadi."); return; }
     clearResult("compress");
-    imgs.forEach(function (f) {
-      compressItems.push({ file: f, sub: formatBytes(f.size), thumb: URL.createObjectURL(f) });
+    var fresh = imgs.map(function (f) {
+      var item = { file: f, sub: formatBytes(f.size) };
+      compressItems.push(item);
+      return item;
     });
     compressRefresh();
+    fillThumbs(fresh, compressRefresh);
   };
-  $("compress-run").addEventListener("click", async function () {
+
+  // Kompres satu gambar. Bila encode gagal (biasanya memori), coba lagi
+  // dengan dimensi dibatasi 2048 lalu 1280 px.
+  async function compressOneImage(file, format, quality, maxW) {
+    var ext = format === "image/png" ? "png" : format === "image/webp" ? "webp" : "jpg";
+    var caps = [maxW, 2048, 1280].filter(function (v, i, arr) {
+      return arr.indexOf(v) === i && (i === 0 || v < (maxW || Infinity));
+    });
+    var lastErr = null;
+    for (var c = 0; c < caps.length; c++) {
+      var decoded = null, canvas = null;
+      try {
+        decoded = await decodeImage(file, caps[c]);
+        var w = decoded.width, h = decoded.height;
+        canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        if (format === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
+        ctx.drawImage(decoded.img, 0, 0, w, h);
+        var blob = await canvasToBlob(canvas, format, quality);
+        // Thumbnail hasil yang kecil: daftar hasil tidak mendekode gambar
+        // resolusi penuh hanya untuk pratinjau 52 px.
+        var thumbUrl = null;
+        try {
+          var tw = Math.min(104, w), th = Math.max(1, Math.round(h * tw / w));
+          var tcanvas = document.createElement("canvas");
+          tcanvas.width = tw; tcanvas.height = th;
+          tcanvas.getContext("2d").drawImage(canvas, 0, 0, tw, th);
+          thumbUrl = URL.createObjectURL(await canvasToBlob(tcanvas, "image/jpeg", 0.7));
+          freeCanvas(tcanvas);
+        } catch (e) { /* pratinjau boleh kosong */ }
+        var note = caps[c] !== maxW ? "dimensi diturunkan ke maks. " + caps[c] + " px agar muat di memori" : "";
+        // Format sama tetapi hasil lebih besar: pertahankan berkas asli.
+        var sameFormat = (ext === "jpg" && /\.jpe?g$/i.test(file.name)) ||
+          (ext === "png" && /\.png$/i.test(file.name)) ||
+          (ext === "webp" && /\.webp$/i.test(file.name));
+        if (sameFormat && !maxW && caps[c] === maxW && blob.size >= file.size) {
+          return { blob: file, thumbUrl: thumbUrl, dims: w + " × " + h + " px",
+                   note: "sudah optimal, berkas asli dipertahankan" };
+        }
+        return { blob: blob, thumbUrl: thumbUrl, dims: w + " × " + h + " px", note: note };
+      } catch (err) {
+        lastErr = err;
+      } finally {
+        if (decoded) decoded.close();
+        freeCanvas(canvas);
+      }
+    }
+    throw lastErr || new Error("gambar tidak terbaca");
+  }
+
+  async function compressRun(onlyIndexes) {
     var btn = $("compress-run");
     btn.disabled = true;
     clearResult("compress");
-    compressResults.forEach(function (r) { URL.revokeObjectURL(r.url); });
+    compressResults.forEach(function (r) { if (r.thumbUrl) URL.revokeObjectURL(r.thumbUrl); });
     compressResults = [];
+    var failures = [];
     try {
       var format = $("compress-format").value;
       var ext = format === "image/png" ? "png" : format === "image/webp" ? "webp" : "jpg";
       var quality = parseInt($("compress-quality").value, 10) / 100;
       var maxW = parseInt($("compress-maxwidth").value, 10);
+      var indexes = onlyIndexes || compressItems.map(function (_, i) { return i; });
       var totalBefore = 0, totalAfter = 0;
-      for (var i = 0; i < compressItems.length; i++) {
-        var file = compressItems[i].file;
+      var usedNames = {};
+      var yieldNow = makeYielder();
+      for (var k = 0; k < indexes.length; k++) {
+        var idx = indexes[k];
+        var file = compressItems[idx].file;
         totalBefore += file.size;
-        setProgress("compress", (i / compressItems.length) * 92, "Mengompres " + file.name + "…");
-        await tick();
-        var loaded = await loadImage(file);
-        var w = loaded.img.naturalWidth, h = loaded.img.naturalHeight;
-        if (maxW > 0 && w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
-        var canvas = document.createElement("canvas");
-        canvas.width = w; canvas.height = h;
-        var ctx = canvas.getContext("2d");
-        if (format === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
-        ctx.drawImage(loaded.img, 0, 0, w, h);
-        URL.revokeObjectURL(loaded.url);
-        var blob = await canvasToBlob(canvas, format, quality);
-        totalAfter += blob.size;
-        compressResults.push({
-          name: baseName(file.name) + "." + ext,
-          blob: blob,
-          url: URL.createObjectURL(blob),
-          before: file.size,
-          after: blob.size,
-          dims: w + " × " + h + " px"
-        });
+        setProgress("compress", (k / indexes.length) * 92, "Mengompres " + file.name + "…");
+        await yieldNow();
+        try {
+          var done = await compressOneImage(file, format, quality, maxW);
+          totalAfter += done.blob.size;
+          compressResults.push({
+            name: uniqueName(baseName(file.name) + "." + ext, usedNames),
+            blob: done.blob,
+            thumbUrl: done.thumbUrl,
+            before: file.size,
+            after: done.blob.size,
+            dims: done.dims,
+            note: done.note
+          });
+        } catch (err) {
+          failures.push({ name: file.name, reason: imageProblem(file, err), index: idx });
+        }
       }
-      setProgress("compress", 100, "Selesai");
       hideProgress("compress");
+      if (!compressResults.length) {
+        showError("compress", "Tidak ada gambar yang berhasil dikompres. " +
+          failures.map(function (f) { return "“" + f.name + "”: " + f.reason + "."; }).join(" "));
+        return;
+      }
       var diff = totalBefore > 0 ? Math.round((1 - totalAfter / totalBefore) * 100) : 0;
       var html = '<div class="result-box success"><h3>' + compressResults.length + " gambar selesai diproses</h3>" +
         '<div class="size-compare"><span>Total awal: <b>' + formatBytes(totalBefore) + "</b></span>" +
         "<span>Total hasil: <b>" + formatBytes(totalAfter) + "</b></span>" +
         (diff > 0 ? '<span class="save">Hemat ' + diff + "%</span>" : "") + "</div>" +
         '<div class="compress-results">';
-      compressResults.forEach(function (r, idx) {
+      compressResults.forEach(function (r, i) {
         var d = r.before > 0 ? Math.round((1 - r.after / r.before) * 100) : 0;
         var badge = d > 0
           ? '<span class="save">−' + d + "%</span>"
           : d < 0 ? '<span class="grow">+' + Math.abs(d) + "% (lebih besar)</span>" : "ukuran sama";
-        html += '<div class="compress-item"><img src="' + r.url + '" alt="">' +
+        html += '<div class="compress-item">' +
+          (r.thumbUrl ? '<img src="' + r.thumbUrl + '" alt="">' : "") +
           '<div class="cmeta"><div class="cname">' + escapeHtml(r.name) + "</div>" +
-          '<div class="csub">' + formatBytes(r.before) + " → <b>" + formatBytes(r.after) + "</b> · " + badge + " · " + r.dims + "</div></div>" +
-          '<button class="btn btn-download btn-small" type="button" data-dl="' + idx + '">Unduh</button></div>';
+          '<div class="csub">' + formatBytes(r.before) + " → <b>" + formatBytes(r.after) + "</b> · " + badge + " · " + r.dims +
+          (r.note ? " · " + escapeHtml(r.note) : "") + "</div></div>" +
+          '<button class="btn btn-download btn-small" type="button" data-dl="' + i + '">Unduh</button></div>';
       });
       html += "</div>";
+      if (failures.length) {
+        html += '<div class="fail-list"><b>' + failures.length + " gambar tidak ikut diproses:</b><ul>" +
+          failures.map(function (f) {
+            return "<li><b>" + escapeHtml(f.name) + "</b> — " + escapeHtml(f.reason) +
+              '<button class="retry-btn" type="button" data-retry="' + f.index + '">Coba lagi</button></li>';
+          }).join("") + "</ul></div>";
+      }
       if (compressResults.length > 1) {
         html += '<div class="result-actions" style="margin-top:14px"><button class="btn btn-download" type="button" id="compress-zip">Unduh Semua (ZIP)</button></div>';
       }
@@ -1634,26 +2212,40 @@
           downloadBlob(r.blob, r.name);
         });
       });
+      $("compress-result").querySelectorAll("button[data-retry]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          compressRun([parseInt(b.getAttribute("data-retry"), 10)]);
+        });
+      });
       var zipBtn = $("compress-zip");
       if (zipBtn) {
         zipBtn.addEventListener("click", async function () {
-          if (typeof JSZip === "undefined") { showError("compress", libMissing("JSZip")); return; }
-          var zip = new JSZip();
-          var usedNames = {}; compressResults.forEach(function (r) { zip.file(uniqueName(r.name, usedNames), r.blob); });
-          downloadBlob(await zip.generateAsync({ type: "blob" }), "gambar-terkompres.zip");
+          try {
+            zipBtn.disabled = true;
+            var zipBlob = await makeZipBlob(compressResults.map(function (r) {
+              return { name: r.name, blob: r.blob };
+            }));
+            downloadBlob(zipBlob, "gambar-terkompres.zip");
+          } catch (err) {
+            showError("compress", "Gagal membungkus ZIP. (" + err.message + ")");
+          } finally {
+            zipBtn.disabled = false;
+          }
         });
       }
-      // Satu gambar: langsung unduh agar terasa instan.
-      if (compressResults.length === 1) downloadBlob(compressResults[0].blob, compressResults[0].name);
+      if (compressResults.length === 1 && !onlyIndexes) {
+        downloadBlob(compressResults[0].blob, compressResults[0].name);
+      }
     } catch (err) {
       showError("compress", "Gagal mengompres gambar. (" + err.message + ")");
     } finally {
       btn.disabled = compressItems.length === 0;
     }
-  });
+  }
+  $("compress-run").addEventListener("click", function () { compressRun(null); });
   $("compress-reset").addEventListener("click", function () {
     compressItems.forEach(function (it) { if (it.thumb) URL.revokeObjectURL(it.thumb); });
-    compressResults.forEach(function (r) { URL.revokeObjectURL(r.url); });
+    compressResults.forEach(function (r) { if (r.thumbUrl) URL.revokeObjectURL(r.thumbUrl); });
     compressItems = [];
     compressResults = [];
     compressRefresh();
@@ -1668,12 +2260,27 @@
     var sel = $("sheet-select");
     return sel.value || sheetWorkbook.SheetNames[0];
   }
+  function sheetDims(ws) {
+    // Dimensi dari rentang sheet, tanpa mengubah seluruh isi menjadi array.
+    if (!ws || !ws["!ref"]) return { rows: 0, cols: 0 };
+    var range = XLSX.utils.decode_range(ws["!ref"]);
+    return { rows: range.e.r - range.s.r + 1, cols: range.e.c - range.s.c + 1,
+             startRow: range.s.r, startCol: range.s.c };
+  }
   function sheetRenderPreview() {
     var name = sheetCurrentName();
     var ws = sheetWorkbook.Sheets[name];
-    var rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "", raw: false });
-    var totalRows = rows.length;
-    var totalCols = rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0);
+    var dims = sheetDims(ws);
+    var totalRows = dims.rows;
+    var totalCols = dims.cols;
+    // Pratinjau hanya membaca 51 baris pertama. Dulu seluruh sheet diubah
+    // menjadi array dulu — untuk 100 ribu baris itu ratusan MB memori.
+    var rows = totalRows ? XLSX.utils.sheet_to_json(ws, {
+      header: 1, defval: "", raw: false,
+      range: { s: { r: dims.startRow, c: dims.startCol },
+               e: { r: Math.min(dims.startRow + 50, dims.startRow + totalRows - 1),
+                    c: dims.startCol + totalCols - 1 } }
+    }) : [];
     $("sheet-meta").innerHTML =
       "Sheet <b>" + escapeHtml(name) + "</b> · <b>" + totalRows.toLocaleString("id-ID") + " baris</b> × <b>" +
       totalCols + " kolom</b>" + (totalRows > 50 ? " · pratinjau 50 baris pertama" : "");
@@ -1725,7 +2332,13 @@
         XLSX.utils.book_append_sheet(sheetWorkbook, ws, "Data");
       } else {
         var buf = await file.arrayBuffer();
-        sheetWorkbook = XLSX.read(buf, { type: "array" });
+        if (/\.xlsx$/i.test(file.name)) {
+          var head = new TextDecoder("latin1").decode(new Uint8Array(buf.slice(0, 2)));
+          if (head !== "PK") {
+            throw new Error("isinya bukan file Excel .xlsx yang valid (mungkin berkas lain yang diganti namanya)");
+          }
+        }
+        sheetWorkbook = XLSX.read(buf, { type: "array", dense: true });
       }
       var sel = $("sheet-select");
       sel.innerHTML = "";
@@ -1739,10 +2352,18 @@
       $("sheet-preview-wrap").hidden = false;
       hideProgress("sheet");
       sheetRenderPreview();
+      var dims = sheetDims(sheetWorkbook.Sheets[sheetCurrentName()]);
+      batchNote("sheet", dims.rows > 30000
+        ? "Data ini " + dims.rows.toLocaleString("id-ID") + " baris. Tetap boleh dikonversi, " +
+          "tetapi di HP prosesnya bisa lama dan memakan memori besar."
+        : null);
     } catch (err) {
       sheetFile = null;
       sheetWorkbook = null;
-      showError("sheet", "File tidak bisa dibaca. Pastikan formatnya benar dan tidak rusak. (" + err.message + ")");
+      var reason = /\.json$/i.test(file.name)
+        ? "JSON tidak valid (" + err.message + ")"
+        : err.message;
+      showError("sheet", "File “" + file.name + "” tidak bisa dibaca: " + reason + ".");
     }
   };
   $("sheet-run").addEventListener("click", async function () {
@@ -1767,7 +2388,11 @@
       } else {
         var wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, sheetCurrentName().slice(0, 31));
-        var out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+        var dims = sheetDims(ws);
+        // Data besar: kompres isi XLSX-nya. Tanpa ini hasil 100 ribu baris
+        // bisa 35 MB; dengan kompresi sekitar sepertiganya.
+        var out = XLSX.write(wb, { bookType: "xlsx", type: "array",
+          compression: dims.rows * dims.cols > 20000 });
         blob = new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
         filename = baseName(sheetFile.name) + ".xlsx";
       }
@@ -1778,7 +2403,8 @@
         blob: blob,
         filename: filename,
         before: sheetFile.size,
-        after: blob.size
+        after: blob.size,
+        validateKind: target === "xlsx" ? "zip" : null
       });
     } catch (err) {
       showError("sheet", "Gagal mengonversi spreadsheet. (" + err.message + ")");
@@ -1793,6 +2419,7 @@
     $("sheet-preview-wrap").hidden = true;
     $("sheet-table").innerHTML = "";
     $("sheet-run").disabled = true;
+    batchNote("sheet", null);
     clearResult("sheet");
   });
 
@@ -1948,14 +2575,16 @@
 
       var doc = await PDFLib.PDFDocument.create();
       async function addCanvasPage(canvas) {
-        var jpg = await canvasToBlob(canvas, "image/jpeg", 0.92);
+        var jpg = await canvasToBlob(canvas, "image/jpeg", 0.88);
         var embedded = await doc.embedJpg(await jpg.arrayBuffer());
         var page = doc.addPage([pagePtW, pagePtH]);
         page.drawImage(embedded, { x: 0, y: 0, width: pagePtW, height: pagePtH });
+        freeCanvas(canvas);
       }
+      var yieldNow = makeYielder();
       for (var i = 0; i < pages.length; i++) {
         if (onProgress) onProgress(i / pages.length, "Merender halaman " + (i + 1) + " dari " + pages.length + "…");
-        await tick();
+        await yieldNow();
         var holder = document.createElement("div");
         holder.className = "docx-render";
         if (pages[i].tall) {
@@ -1963,19 +2592,20 @@
           holder.innerHTML = '<div class="docx-body"></div>';
           holder.querySelector(".docx-body").appendChild(pages[i].tall.cloneNode(true));
           document.body.appendChild(holder);
-          var tallCanvas = await html2canvas(holder, { scale: 2, backgroundColor: "#ffffff", logging: false });
+          var tallCanvas = await html2canvas(holder, { scale: 1.5, backgroundColor: "#ffffff", logging: false });
           holder.remove();
-          var sliceH = contentH * 2;
+          var sliceH = contentH * 1.5;
           for (var y = 0; y < tallCanvas.height; y += sliceH) {
             var slice = document.createElement("canvas");
-            slice.width = pageW * 2; slice.height = pageH * 2;
+            slice.width = Math.round(pageW * 1.5); slice.height = Math.round(pageH * 1.5);
             var sctx = slice.getContext("2d");
             sctx.fillStyle = "#ffffff";
             sctx.fillRect(0, 0, slice.width, slice.height);
             sctx.drawImage(tallCanvas, 0, y, tallCanvas.width, Math.min(sliceH, tallCanvas.height - y),
-              margin * 2, margin * 2, tallCanvas.width, Math.min(sliceH, tallCanvas.height - y));
+              margin * 1.5, margin * 1.5, tallCanvas.width, Math.min(sliceH, tallCanvas.height - y));
             await addCanvasPage(slice);
           }
+          freeCanvas(tallCanvas);
         } else {
           holder.style.width = pageW + "px";
           holder.style.height = pageH + "px";
@@ -1985,7 +2615,7 @@
           var body = holder.querySelector(".docx-body");
           pages[i].blocks.forEach(function (b) { body.appendChild(b.cloneNode(true)); });
           document.body.appendChild(holder);
-          var canvas = await html2canvas(holder, { scale: 2, backgroundColor: "#ffffff", logging: false });
+          var canvas = await html2canvas(holder, { scale: 1.5, backgroundColor: "#ffffff", logging: false });
           holder.remove();
           await addCanvasPage(canvas);
         }
@@ -2171,9 +2801,10 @@
     var emuToPx = ptToPx / 12700;
     var doc = await PDFLib.PDFDocument.create();
 
+    var yieldNow = makeYielder();
     for (var s = 0; s < slidePaths.length; s++) {
       if (onProgress) onProgress(s / slidePaths.length, "Merender slide " + (s + 1) + " dari " + slidePaths.length + "…");
-      await tick();
+      await yieldNow();
       var slidePath = slidePaths[s];
       var slideDir = slidePath.split("/").slice(0, -1).join("/");
       var slideName = slidePath.split("/").pop();
@@ -2226,9 +2857,10 @@
             var mediaPath = blip ? slideRels[xattr(blip, "embed")] : null;
             var media = mediaPath ? zip.file(mediaPath) : null;
             if (media) {
-              var loaded = await loadImageBlob(await media.async("blob"));
-              ctx.drawImage(loaded.img, frame.x, frame.y, frame.w, frame.h);
-              URL.revokeObjectURL(loaded.url);
+              var decoded = await decodeImage(await media.async("blob"),
+                Math.max(64, Math.ceil(Math.max(frame.w, frame.h))));
+              ctx.drawImage(decoded.img, frame.x, frame.y, frame.w, frame.h);
+              decoded.close();
             }
           } else if (shape.localName === "graphicFrame") {
             var tbl = xel(shape, "tbl");
@@ -2304,7 +2936,7 @@
           // Satu shape yang gagal tidak boleh menggagalkan seluruh slide.
         }
       }
-      var jpg = await canvasToBlob(canvas, "image/jpeg", 0.92);
+      var jpg = await canvasToBlob(canvas, "image/jpeg", 0.88);
       var embedded = await doc.embedJpg(await jpg.arrayBuffer());
       var page = doc.addPage([slidePtW, slidePtH]);
       page.drawImage(embedded, { x: 0, y: 0, width: slidePtW, height: slidePtH });
@@ -2344,10 +2976,11 @@
           var doc = await PDFLib.PDFDocument.create();
           var styleEls = Array.from(holder.querySelectorAll("style"));
           async function addPageCanvas(canvas, pageWpt, pageHpt) {
-            var jpg = await canvasToBlob(canvas, "image/jpeg", 0.92);
+            var jpg = await canvasToBlob(canvas, "image/jpeg", 0.88);
             var embedded = await doc.embedJpg(await jpg.arrayBuffer());
             var page = doc.addPage([pageWpt, pageHpt]);
             page.drawImage(embedded, { x: 0, y: 0, width: pageWpt, height: pageHpt });
+            freeCanvas(canvas);
           }
           // docx-preview memberi satu section per bagian dokumen dengan
           // min-height = tinggi halaman; isi yang lebih panjang dari satu
@@ -2392,11 +3025,12 @@
               pageJobs.push({ section: section, article: article, extras: extras, blocks: [], widthPt: widthPt, heightPt: heightPt });
             }
           });
+          var yieldNow = makeYielder();
           for (var i = 0; i < pageJobs.length; i++) {
             var job = pageJobs[i];
             if (onProgress) onProgress(0.1 + 0.85 * (i / pageJobs.length),
               "Merender halaman " + (i + 1) + " dari " + pageJobs.length + "…");
-            await tick();
+            await yieldNow();
             var pageHolder = document.createElement("div");
             pageHolder.style.cssText = "position:fixed;left:-10000px;top:0;background:#fff;z-index:-1";
             styleEls.forEach(function (st) { pageHolder.appendChild(st.cloneNode(true)); });
@@ -2419,25 +3053,26 @@
                 sectionClone.style.minHeight = "0";
                 sectionClone.style.overflow = "visible";
                 var tallCanvas = await html2canvas(sectionClone, {
-                  scale: 2, backgroundColor: "#ffffff", logging: false, useCORS: true
+                  scale: 1.5, backgroundColor: "#ffffff", logging: false, useCORS: true
                 });
-                var pageHpx = Math.round(job.heightPt * 96 / 72) * 2;
-                var contentSlice = pageHpx - Math.round((job.padTop + job.padBottom) * 2);
-                for (var y = Math.round(job.padTop * 2); y < tallCanvas.height - Math.round(job.padBottom * 2); y += contentSlice) {
+                var pageHpx = Math.round(job.heightPt * 96 / 72 * 1.5);
+                var contentSlice = pageHpx - Math.round((job.padTop + job.padBottom) * 1.5);
+                for (var y = Math.round(job.padTop * 1.5); y < tallCanvas.height - Math.round(job.padBottom * 1.5); y += contentSlice) {
                   var slice = document.createElement("canvas");
                   slice.width = tallCanvas.width;
                   slice.height = pageHpx;
                   var sctx = slice.getContext("2d");
                   sctx.fillStyle = "#ffffff";
                   sctx.fillRect(0, 0, slice.width, slice.height);
-                  var take = Math.min(contentSlice, tallCanvas.height - Math.round(job.padBottom * 2) - y);
+                  var take = Math.min(contentSlice, tallCanvas.height - Math.round(job.padBottom * 1.5) - y);
                   sctx.drawImage(tallCanvas, 0, y, tallCanvas.width, take,
-                    0, Math.round(job.padTop * 2), tallCanvas.width, take);
+                    0, Math.round(job.padTop * 1.5), tallCanvas.width, take);
                   await addPageCanvas(slice, job.widthPt, job.heightPt);
                 }
+                freeCanvas(tallCanvas);
               } else {
                 var canvas = await html2canvas(sectionClone, {
-                  scale: 2, backgroundColor: "#ffffff", logging: false, useCORS: true
+                  scale: 1.5, backgroundColor: "#ffffff", logging: false, useCORS: true
                 });
                 await addPageCanvas(canvas, job.widthPt, job.heightPt);
               }
@@ -2612,11 +3247,13 @@
           imageRels.push({ id: rid, target: mediaName, ext: ext });
           var cx = 5486400, cy = 3657600; // 6 x 4 inci (EMU), disesuaikan rasio asli di bawah
           try {
-            var loaded = await loadImageBlob(item.blob);
-            var ratio = loaded.img.naturalHeight / loaded.img.naturalWidth;
-            cy = Math.round(cx * ratio);
-            if (cy > 4114800) { cy = 4114800; cx = Math.round(cy / ratio); }
-            URL.revokeObjectURL(loaded.url);
+            // Rasio cukup dibaca dari header gambar, tanpa mendekode penuh.
+            var size = await imageHeaderSize(item.blob);
+            if (size) {
+              var ratio = size.height / size.width;
+              cy = Math.round(cx * ratio);
+              if (cy > 4114800) { cy = 4114800; cx = Math.round(cy / ratio); }
+            }
           } catch (e) { /* pakai ukuran bawaan */ }
           body += '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="160"/></w:pPr><w:r><w:drawing>' +
             '<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0">' +
@@ -2890,6 +3527,7 @@
   function officeRefresh() {
     renderFileList($("office-list"), officeItems, { onChange: officeRefresh });
     $("office-run").disabled = officeItems.length === 0;
+    warnBatch("office", officeItems, 5, 30 * 1024 * 1024, "dokumen");
   }
   dropHandlers.office = function (files) {
     var ok = files.filter(function (f) { return isDocx(f) || isPptx(f); });
@@ -2924,7 +3562,9 @@
         return;
       }
       var results = [];
+      var failures = [];
       var totalBefore = 0;
+      var usedNames = {};
       for (var i = 0; i < officeItems.length; i++) {
         var file = officeItems[i].file;
         totalBefore += file.size;
@@ -2936,37 +3576,51 @@
         })(base, span, file.name);
         setProgress("office", base * 96, "Mengubah " + file.name + "…");
         await tick();
-        var blob;
-        if (target === "pptx") blob = await docxToPptxBlob(file, onProgress);
-        else if (target === "docx") blob = await pptxToDocxBlob(file, onProgress);
-        else blob = isDocx(file)
-          ? await docxToPdfBlob(file, paper, marginPt, onProgress)
-          : await pptxToPdfBlob(file, onProgress);
-        results.push({ name: baseName(file.name) + "." + target, blob: blob });
+        try {
+          var blob;
+          if (target === "pptx") blob = await docxToPptxBlob(file, onProgress);
+          else if (target === "docx") blob = await pptxToDocxBlob(file, onProgress);
+          else blob = isDocx(file)
+            ? await docxToPdfBlob(file, paper, marginPt, onProgress)
+            : await pptxToPdfBlob(file, onProgress);
+          results.push({ name: uniqueName(baseName(file.name) + "." + target, usedNames), blob: blob });
+        } catch (err) {
+          // Satu dokumen bermasalah tidak menggagalkan dokumen lain.
+          failures.push({ name: file.name, reason: await officeProblem(file, err) });
+        }
       }
       setProgress("office", 100, "Selesai");
       var label = target === "pdf" ? "PDF" : target === "pptx" ? "PowerPoint" : "Word";
-      if (results.length === 1) {
+      if (!results.length) {
+        showError("office", "Tidak ada dokumen yang berhasil diubah menjadi " + label + ". " +
+          failures.map(function (f) { return "“" + f.name + "”: " + f.reason + "."; }).join(" "));
+        return;
+      }
+      if (results.length === 1 && officeItems.length === 1) {
         showSuccess("office", {
           title: "File " + label + " berhasil dibuat",
           blob: results[0].blob,
           filename: results[0].name,
           before: totalBefore,
-          after: results[0].blob.size
+          after: results[0].blob.size,
+          failures: failures,
+          validateKind: target === "pdf" ? "pdf" : "zip"
         });
       } else {
-        if (typeof JSZip === "undefined") throw new Error(libMissing("JSZip"));
-        var zip = new JSZip();
-        var totalAfter = 0;
-        var usedNames = {}; results.forEach(function (r) { zip.file(uniqueName(r.name, usedNames), r.blob); totalAfter += r.blob.size; });
-        var zipBlob = await zip.generateAsync({ type: "blob" });
+        var totalAfter = results.reduce(function (sum, r) { return sum + r.blob.size; }, 0);
+        var zipBlob = await makeZipBlob(results.map(function (r) {
+          return { name: r.name, blob: r.blob };
+        }));
         showSuccess("office", {
           title: results.length + " file berhasil diubah menjadi " + label,
           detail: "Semua hasil dibungkus dalam satu ZIP.",
           blob: zipBlob,
           filename: "hasil-konversi-" + target + ".zip",
           before: totalBefore,
-          after: totalAfter
+          after: totalAfter,
+          failures: failures,
+          validateKind: "zip",
+          validateEntries: results.length
         });
       }
     } catch (err) {
@@ -2987,6 +3641,7 @@
   function doccompressRefresh() {
     renderFileList($("doccompress-list"), doccompressItems, { onChange: doccompressRefresh });
     $("doccompress-run").disabled = doccompressItems.length === 0;
+    warnBatch("doccompress", doccompressItems, 5, 40 * 1024 * 1024, "berkas");
   }
   $("doccompress-quality").addEventListener("input", function () {
     $("doccompress-quality-val").textContent = $("doccompress-quality").value + "%";
@@ -3012,40 +3667,83 @@
     pdfjsLib.GlobalWorkerOptions.workerSrc =
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     var pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-    var out = await PDFLib.PDFDocument.create();
-    var scale = dpi / 72;
-    for (var p = 1; p <= pdf.numPages; p++) {
-      if (onProgress) onProgress(p / pdf.numPages, "Mengompres halaman " + p + " dari " + pdf.numPages + "…");
-      await tick();
-      var page = await pdf.getPage(p);
-      var base = page.getViewport({ scale: 1 });
-      var viewport = page.getViewport({ scale: scale });
-      var canvas = document.createElement("canvas");
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
-      var ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-      var jpg = await canvasToBlob(canvas, "image/jpeg", quality);
-      var embedded = await out.embedJpg(await jpg.arrayBuffer());
-      var newPage = out.addPage([base.width, base.height]);
-      newPage.drawImage(embedded, { x: 0, y: 0, width: base.width, height: base.height });
-      canvas.width = 0; canvas.height = 0;
-    }
-    var rasterBlob = new Blob([await out.save({ useObjectStreams: true })], { type: "application/pdf" });
-    if (rasterBlob.size < file.size) {
-      return { blob: rasterBlob, note: pdf.numPages + " halaman digambar ulang " + dpi + " dpi" };
-    }
-    // PDF teks murni sering membesar bila digambar ulang: pakai hasil
-    // terkecil antara optimasi struktur dan file aslinya.
     try {
-      var safe = await compressPdfBlob(file, "safe", quality, dpi, null);
-      if (safe.blob.size < file.size) {
-        return { blob: safe.blob, note: "gambar ulang lebih besar, dipakai optimasi struktur (teks utuh)" };
+      var scale = dpi / 72;
+
+      async function renderPageJpg(p, useScale) {
+        var page = await pdf.getPage(p);
+        var base = page.getViewport({ scale: 1 });
+        var viewport = page.getViewport({ scale: useScale });
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        try {
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+          var jpg = await canvasToBlob(canvas, "image/jpeg", quality);
+          return { jpg: jpg, baseW: base.width, baseH: base.height };
+        } finally {
+          freeCanvas(canvas);
+          if (page.cleanup) page.cleanup();
+        }
       }
-    } catch (e) { /* abaikan, kembalikan aslinya */ }
-    return { blob: file, note: "sudah optimal, file asli dipertahankan" };
+
+      // Dokumen panjang: gambar ulang 3 halaman contoh (awal, tengah, akhir)
+      // untuk memperkirakan hasil akhirnya. PDF teks murni hampir selalu
+      // membesar bila digambar ulang — tanpa pemeriksaan ini, ratusan
+      // halaman dirender belasan detik hanya untuk dibuang.
+      if (pdf.numPages >= 20) {
+        if (onProgress) onProgress(0.02, "Memeriksa " + pdf.numPages + " halaman…");
+        var samplePages = [1, Math.ceil(pdf.numPages / 2), pdf.numPages];
+        var sampleBytes = 0;
+        for (var si = 0; si < samplePages.length; si++) {
+          sampleBytes += (await renderPageJpg(samplePages[si], scale)).jpg.size;
+        }
+        var estimated = sampleBytes / samplePages.length * pdf.numPages * 1.02;
+        if (estimated >= file.size * 0.98) {
+          try {
+            var safeFirst = await compressPdfBlob(file, "safe", quality, dpi, null);
+            if (safeFirst.blob.size < file.size) {
+              return { blob: safeFirst.blob,
+                       note: "gambar ulang diperkirakan lebih besar, dipakai optimasi struktur (teks utuh)" };
+            }
+          } catch (e) { /* abaikan, kembalikan aslinya */ }
+          return { blob: file, note: "sudah optimal, file asli dipertahankan" };
+        }
+      }
+
+      var out = await PDFLib.PDFDocument.create();
+      var yieldNow = makeYielder();
+      for (var p = 1; p <= pdf.numPages; p++) {
+        if (onProgress) onProgress(p / pdf.numPages, "Mengompres halaman " + p + " dari " + pdf.numPages + "…");
+        await yieldNow();
+        var rendered;
+        try {
+          rendered = await renderPageJpg(p, scale);
+        } catch (err) {
+          // Halaman yang gagal digambar dicoba lagi pada resolusi separuh.
+          rendered = await renderPageJpg(p, Math.max(0.75, scale / 2));
+        }
+        var embedded = await out.embedJpg(await rendered.jpg.arrayBuffer());
+        var newPage = out.addPage([rendered.baseW, rendered.baseH]);
+        newPage.drawImage(embedded, { x: 0, y: 0, width: rendered.baseW, height: rendered.baseH });
+      }
+      var rasterBlob = new Blob([await out.save({ useObjectStreams: true })], { type: "application/pdf" });
+      if (rasterBlob.size < file.size) {
+        return { blob: rasterBlob, note: pdf.numPages + " halaman digambar ulang " + dpi + " dpi" };
+      }
+      try {
+        var safe = await compressPdfBlob(file, "safe", quality, dpi, null);
+        if (safe.blob.size < file.size) {
+          return { blob: safe.blob, note: "gambar ulang lebih besar, dipakai optimasi struktur (teks utuh)" };
+        }
+      } catch (e) { /* abaikan, kembalikan aslinya */ }
+      return { blob: file, note: "sudah optimal, file asli dipertahankan" };
+    } finally {
+      try { await pdf.destroy(); } catch (e) { /* abaikan */ }
+    }
   }
 
   async function compressPptxBlob(file, quality, maxDim, onProgress) {
@@ -3062,19 +3760,18 @@
       var path = media[i];
       var entry = zip.file(path);
       var original = await entry.async("blob");
+      var canvas = null, flat = null;
       try {
-        var loaded = await loadImageBlob(original);
-        var w = loaded.img.naturalWidth, h = loaded.img.naturalHeight;
-        if (maxDim > 0 && Math.max(w, h) > maxDim) {
-          var ratio = maxDim / Math.max(w, h);
-          w = Math.round(w * ratio); h = Math.round(h * ratio);
-        }
+        // Dekode langsung pada ukuran tujuan bila browser mendukung,
+        // supaya foto slide resolusi penuh tidak memenuhi memori.
+        var decoded = await decodeImage(original, maxDim > 0 ? maxDim : 4096);
+        var w = decoded.width, h = decoded.height;
         var isPng = /\.png$/i.test(path);
-        var canvas = document.createElement("canvas");
+        canvas = document.createElement("canvas");
         canvas.width = w; canvas.height = h;
         var ctx = canvas.getContext("2d");
-        ctx.drawImage(loaded.img, 0, 0, w, h);
-        URL.revokeObjectURL(loaded.url);
+        ctx.drawImage(decoded.img, 0, 0, w, h);
+        decoded.close();
         // PNG tanpa transparansi (biasanya foto) jauh lebih kecil sebagai JPEG.
         var toJpeg = !isPng;
         if (isPng) {
@@ -3089,7 +3786,7 @@
         }
         if (toJpeg && isPng) {
           // Gambar ulang di atas latar putih agar tepi transparan tidak hitam.
-          var flat = document.createElement("canvas");
+          flat = document.createElement("canvas");
           flat.width = w; flat.height = h;
           var fctx = flat.getContext("2d");
           fctx.fillStyle = "#ffffff";
@@ -3114,6 +3811,9 @@
         }
       } catch (imgErr) {
         // Gambar yang tidak terbaca dibiarkan apa adanya.
+      } finally {
+        freeCanvas(canvas);
+        freeCanvas(flat);
       }
     }
     if (renames.length) {
@@ -3151,53 +3851,76 @@
     };
   }
 
-  $("doccompress-run").addEventListener("click", async function () {
+  async function doccompressRun(onlyIndexes) {
     var btn = $("doccompress-run");
     btn.disabled = true;
     clearResult("doccompress");
     doccompressResults = [];
+    var failures = [];
     try {
       var mode = $("doccompress-mode").value;
       var quality = parseInt($("doccompress-quality").value, 10) / 100;
       var dpi = parseInt($("doccompress-dpi").value, 10);
       var maxDim = parseInt($("doccompress-maxdim").value, 10);
+      var indexes = onlyIndexes || doccompressItems.map(function (_, i) { return i; });
       var totalBefore = 0, totalAfter = 0;
-      for (var i = 0; i < doccompressItems.length; i++) {
-        var file = doccompressItems[i].file;
+      var usedNames = {};
+      for (var k = 0; k < indexes.length; k++) {
+        var idx = indexes[k];
+        var file = doccompressItems[idx].file;
         totalBefore += file.size;
-        var base = i / doccompressItems.length, span = 1 / doccompressItems.length;
+        var base = k / indexes.length, span = 1 / indexes.length;
         var onProgress = (function (b, sp, name) {
           return function (frac, status) { setProgress("doccompress", (b + frac * sp) * 96, name + " — " + status); };
         })(base, span, file.name);
         setProgress("doccompress", base * 96, "Mengompres " + file.name + "…");
         await tick();
-        var result = isPdf(file)
-          ? await compressPdfBlob(file, mode, quality, dpi, onProgress)
-          : await compressPptxBlob(file, quality, maxDim, onProgress);
-        var ext = isPdf(file) ? "pdf" : "pptx";
-        totalAfter += result.blob.size;
-        doccompressResults.push({
-          name: baseName(file.name) + "-kompres." + ext,
-          blob: result.blob, before: file.size, after: result.blob.size, note: result.note
-        });
+        try {
+          var result = isPdf(file)
+            ? await compressPdfBlob(file, mode, quality, dpi, onProgress)
+            : await compressPptxBlob(file, quality, maxDim, onProgress);
+          var ext = isPdf(file) ? "pdf" : "pptx";
+          totalAfter += result.blob.size;
+          doccompressResults.push({
+            name: uniqueName(baseName(file.name) + "-kompres." + ext, usedNames),
+            blob: result.blob, before: file.size, after: result.blob.size, note: result.note
+          });
+        } catch (err) {
+          failures.push({
+            name: file.name, index: idx,
+            reason: isPdf(file) ? await pdfProblem(file, err) : await officeProblem(file, err)
+          });
+        }
       }
       hideProgress("doccompress");
+      if (!doccompressResults.length) {
+        showError("doccompress", "Tidak ada berkas yang berhasil dikompres. " +
+          failures.map(function (f) { return "“" + f.name + "”: " + f.reason + "."; }).join(" "));
+        return;
+      }
       var diff = totalBefore > 0 ? Math.round((1 - totalAfter / totalBefore) * 100) : 0;
       var html = '<div class="result-box success"><h3>' + doccompressResults.length + " file selesai dikompres</h3>" +
         '<div class="size-compare"><span>Total awal: <b>' + formatBytes(totalBefore) + "</b></span>" +
         "<span>Total hasil: <b>" + formatBytes(totalAfter) + "</b></span>" +
         (diff > 0 ? '<span class="save">Hemat ' + diff + "%</span>" : "") + "</div>" +
         '<div class="compress-results">';
-      doccompressResults.forEach(function (r, idx) {
+      doccompressResults.forEach(function (r, i) {
         var d = r.before > 0 ? Math.round((1 - r.after / r.before) * 100) : 0;
         var badge = d > 0
           ? '<span class="save">−' + d + "%</span>"
           : d < 0 ? '<span class="grow">+' + Math.abs(d) + "% (lebih besar — coba kualitas/resolusi lebih rendah)</span>" : "ukuran sama";
         html += '<div class="compress-item"><div class="cmeta"><div class="cname">' + escapeHtml(r.name) + "</div>" +
           '<div class="csub">' + formatBytes(r.before) + " → <b>" + formatBytes(r.after) + "</b> · " + badge + " · " + escapeHtml(r.note) + "</div></div>" +
-          '<button class="btn btn-download btn-small" type="button" data-dl="' + idx + '">Unduh</button></div>';
+          '<button class="btn btn-download btn-small" type="button" data-dl="' + i + '">Unduh</button></div>';
       });
       html += "</div>";
+      if (failures.length) {
+        html += '<div class="fail-list"><b>' + failures.length + " berkas tidak ikut diproses:</b><ul>" +
+          failures.map(function (f) {
+            return "<li><b>" + escapeHtml(f.name) + "</b> — " + escapeHtml(f.reason) +
+              '<button class="retry-btn" type="button" data-retry="' + f.index + '">Coba lagi</button></li>';
+          }).join("") + "</ul></div>";
+      }
       if (doccompressResults.length > 1) {
         html += '<div class="result-actions" style="margin-top:14px"><button class="btn btn-download" type="button" id="doccompress-zip">Unduh Semua (ZIP)</button></div>';
       }
@@ -3209,22 +3932,37 @@
           downloadBlob(r.blob, r.name);
         });
       });
+      $("doccompress-result").querySelectorAll("button[data-retry]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          doccompressRun([parseInt(b.getAttribute("data-retry"), 10)]);
+        });
+      });
       var zipBtn = $("doccompress-zip");
       if (zipBtn) {
         zipBtn.addEventListener("click", async function () {
-          if (typeof JSZip === "undefined") { showError("doccompress", libMissing("JSZip")); return; }
-          var zip = new JSZip();
-          var usedNames = {}; doccompressResults.forEach(function (r) { zip.file(uniqueName(r.name, usedNames), r.blob); });
-          downloadBlob(await zip.generateAsync({ type: "blob" }), "file-terkompres.zip");
+          try {
+            zipBtn.disabled = true;
+            var zipBlob = await makeZipBlob(doccompressResults.map(function (r) {
+              return { name: r.name, blob: r.blob };
+            }));
+            downloadBlob(zipBlob, "file-terkompres.zip");
+          } catch (err) {
+            showError("doccompress", "Gagal membungkus ZIP. (" + err.message + ")");
+          } finally {
+            zipBtn.disabled = false;
+          }
         });
       }
-      if (doccompressResults.length === 1) downloadBlob(doccompressResults[0].blob, doccompressResults[0].name);
+      if (doccompressResults.length === 1 && !onlyIndexes) {
+        downloadBlob(doccompressResults[0].blob, doccompressResults[0].name);
+      }
     } catch (err) {
-      showError("doccompress", "Gagal mengompres file — mungkin rusak atau terproteksi kata sandi. (" + err.message + ")");
+      showError("doccompress", "Gagal mengompres file. (" + err.message + ")");
     } finally {
       btn.disabled = doccompressItems.length === 0;
     }
-  });
+  }
+  $("doccompress-run").addEventListener("click", function () { doccompressRun(null); });
   $("doccompress-reset").addEventListener("click", function () {
     doccompressItems = [];
     doccompressResults = [];
@@ -3236,6 +3974,8 @@
   var reorderFile = null;
   var reorderPages = [];   // urutan saat ini: {orig, thumb, rotation}
   var reorderMaster = [];  // semua halaman asli, untuk mengembalikan urutan awal
+  var reorderDoc = null;   // dokumen pdf.js yang masih terbuka untuk thumbnail lazy
+  var reorderObserver = null;
   var ICON_LEFT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
   var ICON_RIGHT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   var ICON_ROTATE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>';
@@ -3249,18 +3989,74 @@
       ? "Semua halaman terhapus — kembalikan urutan awal atau reset untuk mulai lagi."
       : reorderPages.length + " halaman" + (isOriginal
         ? " · masih urutan asli, belum ada perubahan."
-        : " · urutan baru dari halaman asli: " + order.join(", ") + ".");
+        : " · urutan baru dari halaman asli: " +
+          order.slice(0, 30).join(", ") + (order.length > 30 ? ", …" : "") + ".");
     $("reorder-run").disabled = !(reorderFile && reorderPages.length > 0);
   }
+
+  // Gambar thumbnail satu halaman (lebar 220 px). Dipanggil seperlunya:
+  // 48 halaman pertama langsung, sisanya saat kartunya digulir terlihat.
+  // PDF 300 halaman dulu menahan ±12 MB thumbnail dan butuh ±11 detik
+  // sebelum bisa dipakai; sekarang yang dibuka hanya yang terlihat.
+  var reorderThumbQueue = Promise.resolve();
+  function reorderMakeThumb(page) {
+    if (page.thumb || page.thumbLoading || !reorderDoc) return;
+    page.thumbLoading = true;
+    reorderThumbQueue = reorderThumbQueue.then(async function () {
+      try {
+        if (!reorderDoc) return;
+        var pdfPage = await reorderDoc.getPage(page.orig);
+        var base = pdfPage.getViewport({ scale: 1 });
+        var viewport = pdfPage.getViewport({ scale: 220 / base.width });
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await pdfPage.render({ canvasContext: ctx, viewport: viewport }).promise;
+        page.thumb = canvas.toDataURL("image/jpeg", 0.72);
+        freeCanvas(canvas);
+        if (pdfPage.cleanup) pdfPage.cleanup();
+        var img = document.querySelector('#reorder-grid img[data-orig="' + page.orig + '"]');
+        if (img) {
+          img.src = page.thumb;
+          img.style.display = "";
+          var wait = img.parentNode.querySelector(".thumb-wait");
+          if (wait) wait.remove();
+        }
+      } catch (e) { /* thumbnail boleh gagal; halamannya tetap bisa diatur */ }
+      page.thumbLoading = false;
+    });
+  }
+
   function reorderRender() {
     var grid = $("reorder-grid");
     grid.innerHTML = "";
+    if (reorderObserver) reorderObserver.disconnect();
+    reorderObserver = ("IntersectionObserver" in window)
+      ? new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var orig = parseInt(entry.target.getAttribute("data-orig"), 10);
+              var page = reorderMaster[orig - 1];
+              if (page) reorderMakeThumb(page);
+              reorderObserver.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "600px" })
+      : null;
     reorderPages.forEach(function (page, idx) {
       var card = document.createElement("div");
       card.className = "page-card";
       card.draggable = true;
+      card.setAttribute("data-orig", page.orig);
       card.innerHTML =
-        '<div class="thumb-wrap"><img src="' + page.thumb + '" alt="Thumbnail halaman asli ' + page.orig + '">' +
+        '<div class="thumb-wrap">' +
+        (page.thumb ? "" : '<div class="thumb-wait">Halaman ' + page.orig + "</div>") +
+        '<img data-orig="' + page.orig + '" alt="Thumbnail halaman asli ' + page.orig + '"' +
+        (page.thumb ? ' src="' + page.thumb + '"' : ' style="display:none"') +
+        (page.rotation ? ' style="transform:rotate(' + page.rotation + 'deg)"' : "") + ">" +
         '<span class="pos-badge">' + (idx + 1) + "</span></div>" +
         '<div class="orig-label">Halaman asli ' + page.orig +
         (page.rotation ? " · diputar " + page.rotation + "°" : "") + "</div>" +
@@ -3302,6 +4098,10 @@
         reorderRender();
       });
       grid.appendChild(card);
+      if (!page.thumb) {
+        if (idx < 48 || !reorderObserver) reorderMakeThumb(page);
+        else reorderObserver.observe(card);
+      }
     });
     reorderSummary();
   }
@@ -3314,11 +4114,20 @@
     reorderPages = reorderMaster.slice();
     reorderRender();
   });
+  async function reorderCloseDoc() {
+    if (reorderObserver) { reorderObserver.disconnect(); reorderObserver = null; }
+    if (reorderDoc) {
+      var doc = reorderDoc;
+      reorderDoc = null;
+      try { await doc.destroy(); } catch (e) { /* abaikan */ }
+    }
+  }
   dropHandlers.reorder = async function (files) {
     var pdf = files.filter(isPdf)[0];
     if (!pdf) { showError("reorder", "File yang dimasukkan bukan PDF. Pilih file berformat .pdf ya."); return; }
     if (typeof pdfjsLib === "undefined") { showError("reorder", libMissing("pdf.js")); return; }
     clearResult("reorder");
+    await reorderCloseDoc();
     reorderFile = pdf;
     reorderPages = [];
     reorderMaster = [];
@@ -3332,33 +4141,26 @@
     try {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-      var doc = await pdfjsLib.getDocument({ data: await pdf.arrayBuffer() }).promise;
-      for (var p = 1; p <= doc.numPages; p++) {
-        setProgress("reorder", (p / doc.numPages) * 96, "Membuat thumbnail halaman " + p + " dari " + doc.numPages + "…");
-        await tick();
-        var page = await doc.getPage(p);
-        var base = page.getViewport({ scale: 1 });
-        var viewport = page.getViewport({ scale: 300 / base.width });
-        var canvas = document.createElement("canvas");
-        canvas.width = Math.floor(viewport.width);
-        canvas.height = Math.floor(viewport.height);
-        var ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-        reorderMaster.push({ orig: p, thumb: canvas.toDataURL("image/jpeg", 0.75), rotation: 0 });
-        canvas.width = 0; canvas.height = 0;
+      setProgress("reorder", 20, "Membuka PDF…");
+      reorderDoc = await pdfjsLib.getDocument({ data: await pdf.arrayBuffer() }).promise;
+      for (var p = 1; p <= reorderDoc.numPages; p++) {
+        reorderMaster.push({ orig: p, thumb: null, rotation: 0 });
       }
       reorderPages = reorderMaster.slice();
       hideProgress("reorder");
-      renderFileList($("reorder-list"), [{ file: pdf, sub: formatBytes(pdf.size) + " · " + doc.numPages + " halaman" }], {
+      renderFileList($("reorder-list"), [{ file: pdf, sub: formatBytes(pdf.size) + " · " + reorderDoc.numPages + " halaman" }], {
         onChange: function () { $("reorder-reset").click(); }
       });
+      batchNote("reorder", reorderDoc.numPages > 150
+        ? "Dokumen ini " + reorderDoc.numPages + " halaman. Thumbnail dimuat seperlunya " +
+          "saat digulir agar tetap ringan; menyimpan urutan barunya di HP bisa memakan waktu."
+        : null);
       $("reorder-tools").hidden = false;
       reorderRender();
     } catch (err) {
       reorderFile = null;
-      showError("reorder", "PDF ini tidak bisa dibaca — mungkin rusak atau terproteksi kata sandi. (" + err.message + ")");
+      await reorderCloseDoc();
+      showError("reorder", "PDF “" + pdf.name + "” tidak bisa dibaca: " + (await pdfProblem(pdf, err)) + ".");
     }
   };
   $("reorder-run").addEventListener("click", async function () {
@@ -3384,13 +4186,16 @@
       await tick();
       var blob = new Blob([await out.save()], { type: "application/pdf" });
       setProgress("reorder", 100, "Selesai");
+      var order = reorderPages.map(function (p) { return p.orig; });
       showSuccess("reorder", {
         title: "Urutan baru tersimpan — " + reorderPages.length + " halaman",
-        detail: "Urutan halaman asli: " + reorderPages.map(function (p) { return p.orig; }).join(", ") + ".",
+        detail: "Urutan halaman asli: " + order.slice(0, 30).join(", ") +
+          (order.length > 30 ? ", … (" + order.length + " halaman)" : "") + ".",
         blob: blob,
         filename: ensureExt($("reorder-name").value, "pdf"),
         before: reorderFile.size,
-        after: blob.size
+        after: blob.size,
+        validateKind: "pdf"
       });
     } catch (err) {
       showError("reorder", "Gagal menyimpan urutan baru. (" + err.message + ")");
@@ -3402,10 +4207,12 @@
     reorderFile = null;
     reorderPages = [];
     reorderMaster = [];
+    reorderCloseDoc();
     $("reorder-list").innerHTML = "";
     $("reorder-grid").innerHTML = "";
     $("reorder-tools").hidden = true;
     $("reorder-run").disabled = true;
+    batchNote("reorder", null);
     clearResult("reorder");
   });
 
@@ -3450,6 +4257,12 @@
       preciseItem = null;
       preciseRefresh();
       preciseShowError("Format lama .doc/.ppt belum didukung alat ini. Buka file-nya di Word/PowerPoint, simpan sebagai .docx/.pptx, lalu masukkan lagi ya.");
+      return;
+    }
+    if (file.size === 0) {
+      preciseItem = null;
+      preciseRefresh();
+      preciseShowError("File “" + file.name + "” kosong (0 byte), jadi tidak ada yang bisa dikonversi.");
       return;
     }
     if (!isDocx(file) && !isPptx(file)) {
